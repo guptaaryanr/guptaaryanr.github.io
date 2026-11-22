@@ -19,6 +19,8 @@ jobs:
           node-version: '22'
       - name: Check local pages, anchors, assets, and metadata
         run: python3 tools/verify_site.py
+      - name: Verify search metadata, sitemaps, and retired pages
+        run: python3 tools/verify_search.py
       - name: Install browser tests
         run: npm install --no-audit --no-fund
       - name: Install Chromium
