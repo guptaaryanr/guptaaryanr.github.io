@@ -72,6 +72,23 @@
         }
         const url = new URL(window.location.href);
         url.searchParams.set('mode', mode);
+
+        // Do not retain an anchor into a hidden site mode.
+        if (url.hash) {
+            let target = null;
+            try {
+                target = document.getElementById(
+                    decodeURIComponent(url.hash.slice(1))
+                );
+            } catch (_) {
+                // Malformed fragments are discarded.
+            }
+
+            if (!target || target.closest('[hidden]')) {
+                url.hash = '';
+            }
+        }
+
         history.replaceState(null, '', url.pathname + url.search + url.hash);
         window.dispatchEvent(new CustomEvent('site-mode-change', { detail: { mode } }));
 

@@ -40,6 +40,21 @@
             pulseStart=-1; cancelAnimationFrame(raf); drawWave();
             if (waveStatus) waveStatus.textContent = 'Hidden object moved in the schematic.';
         });
+        function stopWave() {
+            cancelAnimationFrame(raf);
+            raf = 0;
+            pulseStart = -1;
+            drawWave();
+        }
+
+        window.addEventListener('site-mode-change', event => {
+            if (event.detail?.mode !== 'explore') stopWave();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopWave();
+        });
+
         drawWave();
     }
 
@@ -55,7 +70,7 @@
             const v=Number(trajSlider.value)/100,pts=[],amp=22+v*62,freq=4.2+v*7.5,drift=v>.52?(v-.52)*80:0;
             for(let i=0;i<=180;i++){const x=42+i/180*635,phase=i/180*Math.PI*2*freq,y=170+Math.sin(phase)*amp*(.42+.58*i/180)-drift*(i/180);pts.push(`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`);}
             trajPath.setAttribute('d',pts.join(' '));
-            const score=1/(1+Math.exp(-(v-.54)*13));trajScore.textContent=score.toFixed(2);trajOut.textContent=(.18+v*.48).toFixed(2);
+            const score=1/(1+Math.exp(-(v-.54)*13));trajScore.textContent=score.toFixed(2);trajOut.textContent=v.toFixed(2);
             trajStatus.textContent=score<.42?'low':score<.68?'rising':'high (illustration only)';boundary.style.opacity=score>.54?'1':'.18';
         }
         trajSlider.addEventListener('input',updateTrajectory);updateTrajectory();
@@ -94,7 +109,30 @@
     const status=document.getElementById('puzzle-status');
     if(openPuzzle&&puzzle&&grid){
         let cells=[];
-        function render(){grid.innerHTML='';cells.forEach((on,i)=>{const b=document.createElement('button');b.type='button';b.className='puzzle-light'+(on?' on':'');b.setAttribute('aria-label',`Light ${i+1} ${on?'on':'off'}`);b.addEventListener('click',()=>toggle(i));grid.appendChild(b);});status.textContent=cells.some(Boolean)?'Turn them all off.':'There it is.';}
+        function render() {
+            if (grid.children.length !== cells.length) {
+                grid.replaceChildren();
+
+                cells.forEach((_, i) => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.addEventListener('click', () => toggle(i));
+                    grid.appendChild(button);
+                });
+            }
+
+            cells.forEach((on, i) => {
+                const button = grid.children[i];
+
+                button.className = 'puzzle-light' + (on ? ' on' : '');
+                button.setAttribute('aria-label', `Light ${i + 1}`);
+                button.setAttribute('aria-pressed', String(on));
+            });
+
+            status.textContent = cells.some(Boolean)
+                ? 'Turn them all off.'
+                : 'There it is.';
+        }
         function toggle(i){const x=i%3,y=Math.floor(i/3);[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;if(nx>=0&&nx<3&&ny>=0&&ny<3){const n=ny*3+nx;cells[n]=!cells[n];}});render();}
         function resetPuzzle(){cells=[true,false,true,false,true,false,true,true,false];render();}
         openPuzzle.addEventListener('click',()=>{puzzle.hidden=!puzzle.hidden;openPuzzle.textContent=puzzle.hidden?'See what this does':'Put it away';openPuzzle.setAttribute('aria-expanded',String(!puzzle.hidden));if(!puzzle.hidden&&cells.length===0)resetPuzzle();});

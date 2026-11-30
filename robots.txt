@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://guptaaryanr.github.io/sitemap.xml
-Sitemap: https://guptaaryanr.github.io/sitemap.txt

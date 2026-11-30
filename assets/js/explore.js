@@ -63,26 +63,103 @@
     // Damped compass needle that points toward the pointer.
     const needle = document.getElementById('compass-needle');
     const compass = document.querySelector('.field-compass');
+
     if (needle && compass && !reduceMotion) {
-        let target = 0, angle = 0, velocity = 0;
-        window.addEventListener('pointermove', e => {
+        let target = 0;
+        let angle = 0;
+        let velocity = 0;
+        let raf = null;
+
+        function visible() {
             const r = compass.getBoundingClientRect();
-            target = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
-        });
-        let running = false;
-        const active = () => !document.hidden && document.body.dataset.siteMode === 'explore';
+
+            return r.width > 0 &&
+                r.height > 0 &&
+                r.bottom > 0 &&
+                r.top < window.innerHeight &&
+                r.right > 0 &&
+                r.left < window.innerWidth;
+        }
+
+        function active() {
+            return !document.hidden &&
+                document.body.dataset.siteMode === 'explore' &&
+                visible();
+        }
+
+        function angularDelta() {
+            return ((target - angle + 180) % 360 + 360) % 360 - 180;
+        }
+
+        function stop() {
+            if (raf !== null) cancelAnimationFrame(raf);
+            raf = null;
+            velocity = 0;
+        }
+
         function tick() {
-            if (!active()) { running = false; return; }
-            const delta = ((target - angle + 540) % 360) - 180;
-            velocity += delta * .025; velocity *= .84; angle += velocity;
+            raf = null;
+
+            if (!active()) {
+                stop();
+                return;
+            }
+
+            const delta = angularDelta();
+
+            if (Math.abs(delta) < 0.1 && Math.abs(velocity) < 0.1) {
+                angle += delta;
+                velocity = 0;
+                needle.style.transform = `rotate(${angle}deg)`;
+                return;
+            }
+
+            velocity += delta * 0.025;
+            velocity *= 0.84;
+            angle += velocity;
+
             needle.style.transform = `rotate(${angle}deg)`;
-            requestAnimationFrame(tick);
+            raf = requestAnimationFrame(tick);
         }
+
         function resume() {
-            if (active() && !running) { running = true; requestAnimationFrame(tick); }
+            if (!active()) {
+                stop();
+                return;
+            }
+
+            if (
+                raf === null &&
+                (Math.abs(angularDelta()) >= 0.1 ||
+                 Math.abs(velocity) >= 0.1)
+            ) {
+                raf = requestAnimationFrame(tick);
+            }
         }
+
+        window.addEventListener('pointermove', event => {
+            if (!active()) return;
+
+            const r = compass.getBoundingClientRect();
+
+            target = Math.atan2(
+                event.clientY - (r.top + r.height / 2),
+                event.clientX - (r.left + r.width / 2)
+            ) * 180 / Math.PI + 90;
+
+            resume();
+        }, { passive: true });
+
         document.addEventListener('visibilitychange', resume);
         window.addEventListener('site-mode-change', resume);
+        window.addEventListener('scroll', resume, { passive: true });
+        window.addEventListener('resize', resume);
+
+        if ('IntersectionObserver' in window) {
+            const compassObserver = new IntersectionObserver(resume);
+            compassObserver.observe(compass);
+        }
+
         resume();
     }
 

@@ -135,6 +135,19 @@
         document.querySelectorAll('.explore-layer a[data-explore-key]').forEach(link => {
             link.addEventListener('click', event => {
                 if (document.body.dataset.siteMode !== 'explore') return;
+
+                // Preserve modified clicks, new-tab behaviour and downloads.
+                if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    link.hasAttribute('download') ||
+                    (link.target && link.target !== '_self')
+                ) return;
+
                 const note = exploreNotes[link.dataset.exploreKey];
                 if (!note) return;
                 event.preventDefault();
