@@ -31,6 +31,39 @@
         });
     }
 
+    // Measure the actual sticky header, including wrapping at small widths.
+    const header = document.querySelector('.site-header');
+    if (header) {
+        const updateHeaderOffset = () => {
+            document.documentElement.style.setProperty(
+                '--site-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`
+            );
+        };
+        updateHeaderOffset();
+        window.addEventListener('resize', updateHeaderOffset, { passive: true });
+        if ('ResizeObserver' in window) {
+            const observer = new ResizeObserver(updateHeaderOffset);
+            observer.observe(header);
+        }
+        window.addEventListener('site-mode-change', updateHeaderOffset);
+
+        // A direct fragment URL can be positioned before deferred JS runs.
+        // Align it once after initial layout using the measured offset.
+        const initialHash = window.location.hash;
+        if (initialHash) {
+            requestAnimationFrame(() => {
+                if (window.location.hash !== initialHash) return;
+                let target;
+                try {
+                    target = document.getElementById(decodeURIComponent(initialHash.slice(1)));
+                } catch (_) { return; }
+                if (!target || target.closest('[hidden]')) return;
+                updateHeaderOffset();
+                target.scrollIntoView({ block: 'start', behavior: 'instant' });
+            });
+        }
+    }
+
     if (document.body.dataset.page !== 'home') return;
 
     const explore = document.querySelectorAll('.explore-layer');

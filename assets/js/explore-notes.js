@@ -14,7 +14,7 @@
             body: [
                 'I helped teach EECS 314 at Michigan, leading discussions and a lab on RLC transients, op amps and bench instrumentation.'
             ],
-            href: 'work.html?mode=read#research-teaching'
+            href: 'work.html?mode=read#eecs314'
         },
         quadcopters: {
             eyebrow: 'Ann Arbor / BIRDS Lab',
@@ -22,7 +22,7 @@
             body: [
                 'At BIRDS Lab, I worked on telemetry, power electronics and flight-control software for an adaptable quadcopter platform.'
             ],
-            href: 'work.html?mode=read#research-teaching'
+            href: 'work.html?mode=read#birds-lab'
         },
         nanosatellites: {
             eyebrow: 'Ann Arbor / MiTEE',
@@ -30,7 +30,7 @@
             body: [
                 'MiTEE studied electrodynamic tether propulsion for small satellites. I worked on thermodynamic analysis, electronics prototypes and the plasma–structures interface.'
             ],
-            href: 'work.html?mode=read#research-teaching'
+            href: 'work.html?mode=read#mitee'
         },
         architecture: {
             eyebrow: 'Ann Arbor / computer architecture',
@@ -38,7 +38,7 @@
             body: [
                 'A two-way superscalar MIPS R10K-style core in SystemVerilog, with caches, a load-store queue, branch recovery, precise exceptions, baseline SMT and a visual debugger.'
             ],
-            href: 'research.html?mode=read#engineering-projects'
+            href: 'research.html?mode=read#processor-project'
         },
         embedded: {
             eyebrow: 'Ann Arbor / embedded systems',
@@ -70,7 +70,7 @@
             body: [
                 'My work included linking molecular simulations to diffusion and CFD models, instrumentation and controls, and co-leading an AI initiative across four operating centres and eight engineering functions.'
             ],
-            href: 'work.html?mode=read#industry'
+            href: 'work.html?mode=read#technip'
         },
         thermobench: {
             eyebrow: 'Featured work / scientific ML',

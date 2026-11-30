@@ -120,3 +120,44 @@ test('critical and serious accessibility findings are absent', async ({ page }) 
         expect(important.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), path).toEqual([]);
     }
 });
+
+for (const width of [320, 390, 768, 1440]) {
+    test(`deep links clear the sticky header at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const destinations = {
+            'work.html': ['pathstrider', 'technip', 'birds-lab', 'eecs314', 'mitee'],
+            'research.html': ['traj-title', 'wavesleuth-title', 'tb-title', 'costgate-title', 'processor-project'],
+        };
+        for (const [file, ids] of Object.entries(destinations)) {
+            for (const id of ids) {
+                await page.goto(`/${file}?mode=read#${id}`);
+                await expect(page.locator(`#${id}`)).toBeVisible();
+                await expect.poll(async () => page.evaluate(id => {
+                    const header = document.querySelector('.site-header').getBoundingClientRect();
+                    const target = document.getElementById(id).getBoundingClientRect();
+                    return target.top >= header.bottom - 1 && target.top < window.innerHeight;
+                }, id), { message: `${file}#${id} must be visible below the header` }).toBe(true);
+            }
+        }
+    });
+}
+
+test('Explore field notes link to the precise experience or project', async ({ page }) => {
+    await page.goto('/index.html?mode=explore');
+    const destinations = {
+        circuits: 'work.html?mode=read#eecs314',
+        quadcopters: 'work.html?mode=read#birds-lab',
+        nanosatellites: 'work.html?mode=read#mitee',
+        architecture: 'research.html?mode=read#processor-project',
+        houston: 'work.html?mode=read#technip',
+    };
+    for (const [key, href] of Object.entries(destinations)) {
+        const link = page.locator(`[data-explore-key="${key}"]`);
+        await expect(link).toHaveAttribute('href', href);
+        await link.click();
+        await expect(page.locator('#explore-note-learn')).toHaveAttribute('href', href);
+        await page.keyboard.press('Escape');
+        await expect(page.locator('#explore-note-dialog')).toBeHidden();
+    }
+});

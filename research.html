@@ -87,28 +87,8 @@
                 <section id="featured-work" class="content-section" aria-labelledby="featured-title">
                     <header class="section-heading-row"><p class="section-number">01</p><div><h2 id="featured-title">Featured work</h2></div></header>
 
-                    <article class="project-dossier" aria-labelledby="wavesleuth-title">
-                        <div class="project-number">01</div>
-                        <div>
-                            <header class="project-head"><div><p class="eyebrow">Inverse problems · PDE simulation · Devito</p><h3 id="wavesleuth-title">WaveSleuth-Devito</h3><p class="project-subtitle">Inverse Wave Playground v1.0.0</p></div><span class="project-year">2026</span></header>
-                            <p class="project-abstract">WaveSleuth uses Devito to simulate acoustic wave propagation through a hidden 2D medium and reconstruct the medium from sparse observations.</p>
-                            <dl class="project-facts"><div><dt>Capabilities</dt><dd>Multiple acquisition geometries, inversion baselines, blind challenges, active sensing, uncertainty summaries, scoring and release validation.</dd></div><div><dt>Scope</dt><dd>A constrained, reproducible 2D constant-density acoustic testbed, not field-scale seismic imaging.</dd></div></dl>
-
-                            <div class="project-visual wave-visual" role="img" aria-label="WaveSleuth workflow from hidden medium through sparse acoustic observations and inversion to a reconstructed medium">
-                                <div class="wave-scene" aria-hidden="true"><span class="wave-anomaly"></span><span class="wave-source s1"></span><span class="wave-source s2"></span><span class="wave-source s3"></span><span class="wave-receiver r1"></span><span class="wave-receiver r2"></span><span class="wave-receiver r3"></span><span class="wave-receiver r4"></span><span class="wave-receiver r5"></span><span class="wave-receiver r6"></span></div>
-                                <div class="visual-flow"><span><small>1</small> hidden medium</span><b>→</b><span><small>2</small> sparse traces</span><b>→</b><span><small>3</small> invert</span><b>→</b><span><small>4</small> reconstruct + score</span></div>
-                                <p>Sparse acquisition can make the inverse problem non-unique.</p>
-                            </div>
-
-                            <p class="evidence-eyebrow">Release evidence / reference reconstruction IoU (v1.0.0)</p>
-                            <div class="metric-strip" role="group" aria-label="WaveSleuth v1.0.0 reference reconstruction intersection over union scores"><span><small>mask-cell-easy</small><strong>1.000 IoU</strong></span><span><small>circle + radius/velocity</small><strong>0.895 IoU</strong></span><span><small>circle-easy</small><strong>0.800 IoU</strong></span><span><small>ellipse-easy</small><strong>0.787 IoU</strong></span></div>
-                            <figure class="project-result"><img src="assets/img/projects/wavesleuth-v1-iou.svg" alt="Bar chart of WaveSleuth reference reconstruction IoU results: mask-cell-easy 1.000, staged circle 0.895, circle-easy 0.800, ellipse-easy 0.787" width="900" height="370" loading="lazy" /><figcaption>Versioned reference cases from the v1.0.0 release notes, not independent field-data validation. The four tasks have different reconstruction settings.</figcaption></figure>
-                            <p class="project-links"><a href="https://github.com/guptaaryanr/wavesleuth-devito/blob/v1.0.0/docs/V1_RELEASE_NOTES.md" target="_blank" rel="noopener">Release results ↗</a><a href="https://github.com/guptaaryanr/wavesleuth-devito" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/guptaaryanr/wavesleuth-devito/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 release ↗</a></p>
-                        </div>
-                    </article>
-
                     <article class="project-dossier" aria-labelledby="traj-title">
-                        <div class="project-number">02</div>
+                        <div class="project-number">01</div>
                         <div>
                             <header class="project-head"><div><p class="eyebrow">Nonlinear dynamics · Scientific computing · Trajectory analysis</p><h3 id="traj-title">Trajectory-Only Structural Regime Detection</h3></div><span class="project-year">2026</span></header>
                             <p class="project-abstract">Can structural changes in a deterministic dynamical system be detected without its governing equations or regime labels? This work tests that question using full-state trajectories.</p>
@@ -123,6 +103,22 @@
 
                             <details class="project-evidence" open><summary>FitzHugh–Nagumo result from the paper</summary><figure><img src="assets/img/projects/trajectory-flagship.webp" width="770" height="980" alt="Complete FitzHugh-Nagumo flagship result showing trajectory-derived metrics, structural score, and structural versus qualitative boundaries" loading="lazy" /><figcaption>The dashed structural boundary is extracted from the trajectory-only score. The dotted qualitative boundary is defined separately and used afterward.</figcaption></figure></details>
                             <p class="project-links"><a href="assets/research/trajectory-only-structural-regime-detection.pdf" target="_blank" rel="noopener">Preprint PDF</a><a href="assets/research/trajectory-only-structural-regime-detection-supplement.pdf" target="_blank" rel="noopener">Supplement</a><a href="https://doi.org/10.5281/zenodo.20278240" target="_blank" rel="noopener">Preprint DOI ↗</a><a href="https://doi.org/10.5281/zenodo.19465797" target="_blank" rel="noopener">Code DOI ↗</a><a href="https://github.com/guptaaryanr/RegimeAtlas" target="_blank" rel="noopener">GitHub ↗</a></p>
+                        </div>
+                    </article>
+
+                    <article class="project-dossier" aria-labelledby="wavesleuth-title">
+                        <div class="project-number">02</div>
+                        <div>
+                            <header class="project-head"><div><p class="eyebrow">Inverse problems · PDE simulation · Devito</p><h3 id="wavesleuth-title">WaveSleuth-Devito</h3><p class="project-subtitle">Inverse Wave Playground v1.0.0</p></div><span class="project-year">2026</span></header>
+                            <p class="project-abstract">WaveSleuth uses Devito to simulate acoustic wave propagation through a hidden 2D medium and reconstruct the medium from sparse observations.</p>
+                            <dl class="project-facts"><div><dt>Capabilities</dt><dd>Multiple acquisition geometries, inversion baselines, blind challenges, active sensing, uncertainty summaries, scoring and release validation.</dd></div><div><dt>Scope</dt><dd>A constrained, reproducible 2D constant-density acoustic testbed, not field-scale seismic imaging.</dd></div></dl>
+
+                            <p class="result-caption">Sparse acquisition can make the inverse problem non-unique.</p>
+
+                            <p class="evidence-eyebrow">Release evidence / reference reconstruction IoU (v1.0.0)</p>
+                            <div class="metric-strip" role="group" aria-label="WaveSleuth v1.0.0 reference reconstruction intersection over union scores"><span><small>mask-cell-easy</small><strong>1.000 IoU</strong></span><span><small>circle + radius/velocity</small><strong>0.895 IoU</strong></span><span><small>circle-easy</small><strong>0.800 IoU</strong></span><span><small>ellipse-easy</small><strong>0.787 IoU</strong></span></div>
+                            <figure class="project-result"><img src="assets/img/projects/wavesleuth-v1-iou.svg" alt="Bar chart of WaveSleuth reference reconstruction IoU results: mask-cell-easy 1.000, staged circle 0.895, circle-easy 0.800, ellipse-easy 0.787" width="900" height="370" loading="lazy" /><figcaption>Versioned reference cases from the v1.0.0 release notes, not independent field-data validation. The four tasks have different reconstruction settings.</figcaption></figure>
+                            <p class="project-links"><a href="https://github.com/guptaaryanr/wavesleuth-devito/blob/v1.0.0/docs/V1_RELEASE_NOTES.md" target="_blank" rel="noopener">Release results ↗</a><a href="https://github.com/guptaaryanr/wavesleuth-devito" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/guptaaryanr/wavesleuth-devito/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0 release ↗</a></p>
                         </div>
                     </article>
 
@@ -191,7 +187,7 @@
                     <header class="section-heading-row"><p class="section-number">03</p><div><h2 id="engineering-title">Engineering &amp; systems projects</h2><p class="section-note">Earlier engineering work from Michigan: circuits, processors, robotics, and embedded systems.</p></div></header>
                     <div class="archive-list">
                         <article class="archive-row"><div class="archive-year">2022</div><div class="archive-title"><p class="archive-type">Embedded systems</p><h3>Electric Longboard Remote Controller</h3></div><p class="archive-summary">A longboard remote built around an STM32 with smartphone communication, VESC control, battery telemetry, display and media functions, firmware changes, and a 3D printed enclosure.</p></article>
-                        <article class="archive-row"><div class="archive-year">2022</div><div class="archive-title"><p class="archive-type">Computer architecture</p><h3>Out of Order Processor Architecture Design</h3></div><p class="archive-summary">A MIPS R10K style, two way superscalar, out of order core in SystemVerilog with I/D caches, a load store queue, branch recovery, precise exceptions, baseline SMT, and a visual debugger for bring up.</p></article>
+                        <article class="archive-row"><div class="archive-year">2022</div><div class="archive-title"><p class="archive-type">Computer architecture</p><h3 id="processor-project">Out of Order Processor Architecture Design</h3></div><p class="archive-summary">A MIPS R10K style, two way superscalar, out of order core in SystemVerilog with I/D caches, a load store queue, branch recovery, precise exceptions, baseline SMT, and a visual debugger for bring up.</p></article>
                         <article class="archive-row"><div class="archive-year">2022</div><div class="archive-title"><p class="archive-type">Robotics &amp; controls</p><h3>Low Autonomy Follower Robot</h3><p class="project-links"><a href="https://github.com/guptaaryanr/follower-bot-373-project" target="_blank" rel="noopener">GitHub ↗</a></p></div><p class="archive-summary">Two Zumo robots with Nucleo boards. A manually driven leader flashed LED command patterns, while the follower used a PixyCam, ultrasonic sensing, and PID control to read them and keep its distance.</p></article>
                     </div>
                 </section>
