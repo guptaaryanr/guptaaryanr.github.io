@@ -1234,3 +1234,435 @@ body:has(.field-note-dialog[open]) { overflow: hidden; }
 @media (max-width: 360px) {
     .site-header .nav-shell { column-gap: .4rem; }
 }
+
+
+/* v3.3: Editorial and responsive refinements */
+
+/* ---------------------------------------------------------
+   1. READ MODE: INFORMATION HIERARCHY
+   --------------------------------------------------------- */
+
+.page-hero {
+    padding-block: clamp(3rem, 5.5vw, 6rem);
+    gap: clamp(2rem, 5vw, 5rem);
+}
+
+.page-hero h1 {
+    font-size: clamp(2.8rem, 5.8vw, 5.5rem);
+    line-height: 1.02;
+    text-wrap: balance;
+}
+
+.page-layout {
+    padding-bottom: clamp(4rem, 6vw, 6rem);
+}
+
+.project-head h3,
+.archive-title h3,
+.timeline-role h3 {
+    overflow-wrap: break-word;
+}
+
+.project-dossier {
+    padding-block: 2.3rem 2.8rem;
+}
+
+.project-number,
+.feature-index {
+    opacity: .8;
+}
+
+
+/* ---------------------------------------------------------
+   2. RESEARCH LINKS: IMPROVE DISCOVERABILITY
+   --------------------------------------------------------- */
+
+.project-links {
+    gap: .65rem 1.15rem;
+    align-items: center;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom-color: var(--line-strong);
+}
+
+.project-links a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+.project-links a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* ---------------------------------------------------------
+   3. EXPERIENCE TIMELINE: ACCOMMODATE PRECISE DATES
+   --------------------------------------------------------- */
+
+.timeline {
+    --date-column: 8rem;
+    --dot-column: 2rem;
+    --timeline-gap: .65rem;
+}
+
+.timeline-entry {
+    grid-template-columns:
+        var(--date-column)
+        var(--dot-column)
+        minmax(0, 1fr);
+    gap: var(--timeline-gap);
+}
+
+.timeline::before {
+    left: calc(
+        var(--date-column) +
+        var(--timeline-gap) +
+        var(--dot-column) / 2
+    );
+}
+
+.timeline-date {
+    font-size: .76rem;
+    letter-spacing: .035em;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------------------------------------------------------
+   4. CV PAGE: REMOVE UNNECESSARY EMPTY SPACE
+   --------------------------------------------------------- */
+
+.cv-panel {
+    min-height: min(34rem, 70svh);
+    padding-block: clamp(3rem, 6vw, 5rem);
+    gap: clamp(2rem, 5vw, 5rem);
+}
+
+.cv-panel h1 {
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 1.02;
+}
+
+.cv-actions {
+    flex-wrap: wrap;
+}
+
+
+/* ---------------------------------------------------------
+   5. MODE SWITCH: MAINTAIN ACTIVE CONTRAST
+   --------------------------------------------------------- */
+
+.mode-switch button[aria-pressed="true"]:hover,
+.mode-switch button[aria-pressed="true"]:focus-visible {
+    color: var(--paper);
+    background: var(--ink);
+}
+
+.mode-switch button:focus-visible,
+.mode-switch a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.mode-switch span[aria-current="page"] {
+    cursor: default;
+}
+
+
+/* ---------------------------------------------------------
+   6. EXPLORE: PROJECT-SPECIFIC TYPOGRAPHY
+   --------------------------------------------------------- */
+
+/* Geographical landmarks retain their large editorial
+   headings. Technical project names use a tighter scale. */
+
+.trail-world .project-landmark .landmark-copy h2 {
+    font-size: clamp(2.25rem, 3.7vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.trail-readout {
+    max-width: min(19rem, 30vw);
+}
+
+.trail-readout strong {
+    overflow-wrap: break-word;
+}
+
+
+/* ---------------------------------------------------------
+   7. EXPLORE: REDUCE EXCESSIVE VERTICAL SPACING
+   --------------------------------------------------------- */
+
+@media (min-width: 1021px) {
+    .trail-world .trail-stage {
+        min-height: clamp(28rem, 60vh, 44rem);
+    }
+
+    .trail-world .stage-quiet {
+        min-height: clamp(22rem, 42vh, 32rem);
+    }
+
+    .trail-world .trail-stage + .trail-stage {
+        margin-top: clamp(.75rem, 2.2vw, 2rem);
+    }
+
+    .trail-world .london-stage {
+        min-height: 70vh;
+        margin-top: clamp(3.5rem, 7vw, 7rem);
+    }
+
+    .trail-world .london-blank {
+        min-height: 22rem;
+    }
+}
+
+@media (max-width: 1020px) {
+    .trail-world {
+        --v3-stage-top: clamp(3.7rem, 6vw, 4.7rem);
+    }
+
+    .trail-world .trail-stage {
+        padding-bottom: clamp(3rem, 5.5vw, 4.2rem);
+    }
+
+    .trail-world .london-stage {
+        margin-top: clamp(2rem, 5vw, 4rem);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   8. INTERACTIVE CONTROLS: LEGIBILITY AND TOUCH TARGETS
+   --------------------------------------------------------- */
+
+.instrument button {
+    font-size: .82rem;
+    min-height: 2.75rem;
+}
+
+.instrument-slider label {
+    font-size: .78rem;
+    letter-spacing: .045em;
+    line-height: 1.4;
+}
+
+.instrument-slider input {
+    min-height: 2.5rem;
+}
+
+.instrument-controls span,
+.instrument-note,
+.demo-disclaimer {
+    font-size: .8rem;
+    line-height: 1.5;
+}
+
+.detector-readout,
+.check-row span {
+    font-size: .78rem;
+}
+
+.instrument button:focus-visible,
+.instrument-slider input:focus-visible,
+.puzzle-light:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+    .instrument button,
+    .field-note-stay,
+    .field-note-close,
+    .footer-read-button {
+        min-height: 44px;
+    }
+
+    .instrument-slider input {
+        min-height: 44px;
+    }
+
+    .instrument .puzzle-light,
+    .puzzle-light {
+        width: 44px;
+        height: 44px !important;
+    }
+
+    .puzzle-grid {
+        grid-template-columns: repeat(3, 44px);
+    }
+}
+
+
+/* ---------------------------------------------------------
+   9. TABLET: WRAPPING SECTION NAVIGATION
+   --------------------------------------------------------- */
+
+@media (max-width: 920px) {
+    .section-rail {
+        display: block;
+        overflow-x: visible;
+        min-width: 0;
+    }
+
+    .section-rail ul {
+        flex-wrap: wrap;
+        gap: .4rem 1.2rem;
+    }
+
+    .section-rail li {
+        white-space: normal;
+    }
+
+    .section-rail a {
+        display: inline-block;
+        padding-block: .4rem;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   10. MOBILE: PRIORITISE THE CONTENT COLUMN
+   --------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    .page-hero {
+        padding-block: 2.8rem 3rem;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(2.5rem, 8vw, 3.8rem);
+    }
+
+    .page-hero-copy {
+        font-size: 1rem;
+    }
+
+    /* Project numbers sit above titles instead of using
+       a separate horizontal column. */
+
+    .project-dossier {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .6rem;
+        padding-block: 1.8rem 2.2rem;
+    }
+
+    .project-number {
+        padding: 0;
+        font-size: .72rem;
+    }
+
+    .project-head {
+        gap: .4rem;
+    }
+
+    .project-head h3 {
+        max-width: none;
+        font-size: clamp(1.8rem, 6.5vw, 2.7rem);
+    }
+
+    /* Dates become a full-width label above each role.
+       Keep the timeline rail without squeezing the text. */
+
+    .timeline::before {
+        left: .45rem;
+    }
+
+    .timeline-entry {
+        grid-template-columns: .9rem minmax(0, 1fr);
+        column-gap: .8rem;
+        row-gap: .45rem;
+        padding-bottom: 2.2rem;
+    }
+
+    .timeline-date {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: .76rem;
+        line-height: 1.45;
+    }
+
+    .timeline-date br {
+        display: none;
+    }
+
+    .timeline-dot {
+        grid-column: 1;
+        grid-row: 1;
+        margin-top: .25rem;
+    }
+
+    .timeline-role {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+        padding-bottom: .3rem;
+    }
+
+    .timeline-role h3 {
+        font-size: clamp(1.5rem, 5.5vw, 2rem);
+        line-height: 1.15;
+    }
+
+    .cv-panel {
+        min-height: auto;
+        padding-block: 3rem;
+    }
+
+    .cv-panel h1 {
+        font-size: clamp(2.7rem, 9vw, 4rem);
+    }
+
+    .trail-world {
+        --v3-stage-top: 3.8rem;
+    }
+
+    .trail-world .trail-stage {
+        padding-bottom: 3rem;
+    }
+
+    .trail-world .project-landmark .landmark-copy h2 {
+        font-size: clamp(2rem, 7.8vw, 3rem);
+        line-height: 1.06;
+    }
+
+    .instrument-slider label {
+        min-width: 0;
+    }
+
+    .check-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .check-row span:nth-child(2) {
+        border-right: 0;
+    }
+
+    .check-row span:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .project-links {
+        gap: .55rem 1rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .trail-world .project-landmark .landmark-copy h2 {
+        font-size: clamp(1.8rem, 7.5vw, 2.4rem);
+    }
+}
