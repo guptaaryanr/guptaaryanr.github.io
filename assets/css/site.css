@@ -440,7 +440,13 @@ p { margin: 0; }
 .project-evidence { margin-top: 1rem; }
 .project-evidence summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: .82rem; font-weight: 700; }
 .project-evidence figure { margin: 1rem 0 0; max-width: 49rem; }
-.project-evidence img { width: 100%; background: white; border: 1px solid var(--line); }
+.project-evidence img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: white;
+    border: 1px solid var(--line);
+}
 .project-evidence figcaption { margin-top: .55rem; color: var(--muted); font-size: .8rem; }
 .code-evidence pre { margin: 1rem 0 0; padding: 1rem; overflow-x: auto; background: #171b21; color: #dce2ea; border-radius: .2rem; font-size: .78rem; line-height: 1.55; }
 .code-evidence code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
