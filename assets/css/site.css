@@ -1662,3 +1662,40 @@ body:has(.field-note-dialog[open]) { overflow: hidden; }
         font-size: clamp(1.8rem, 7.5vw, 2.4rem);
     }
 }
+
+/* Shared sticky-header anchor offset */
+html {
+    /* Conservative fallback if JavaScript is unavailable. */
+    scroll-padding-top: calc(var(--site-header-height, 6rem) + 1rem);
+}
+
+/* These previously supplied their own offsets; do not double-count. */
+.content-section,
+.trail-stage,
+.work-trail-anchor {
+    scroll-margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    html {
+        scroll-padding-top: calc(var(--site-header-height, 8rem) + 1rem);
+    }
+}
+
+/* Read homepage: responsive hero typography */
+@media (max-width: 700px) {
+    .home-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-hero .hero-copy {
+        min-width: 0;
+    }
+
+    .home-hero #hero-title {
+        max-width: 100%;
+        font-size: clamp(2rem, 9vw, 3.25rem);
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+    }
+}
