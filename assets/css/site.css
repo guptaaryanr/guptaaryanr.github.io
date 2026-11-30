@@ -1267,10 +1267,6 @@ body:has(.field-note-dialog[open]) { overflow: hidden; }
     padding-block: 2.3rem 2.8rem;
 }
 
-.project-number,
-.feature-index {
-    opacity: .8;
-}
 
 
 /* ---------------------------------------------------------
