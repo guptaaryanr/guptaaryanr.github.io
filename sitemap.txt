@@ -2,9 +2,3 @@ https://guptaaryanr.github.io/
 https://guptaaryanr.github.io/research.html
 https://guptaaryanr.github.io/work.html
 https://guptaaryanr.github.io/cv.html
-https://guptaaryanr.github.io/assets/research/trajectory-only-structural-regime-detection.pdf
-https://guptaaryanr.github.io/assets/research/trajectory-only-structural-regime-detection-supplement.pdf
-https://guptaaryanr.github.io/assets/research/thermobench-consist-v1.pdf
-https://guptaaryanr.github.io/assets/research/gnn-vle-limits.pdf
-https://guptaaryanr.github.io/assets/research/energy-efficient-robotics-software-review.pdf
-https://guptaaryanr.github.io/assets/cv/Aryan-Gupta-CV.pdf
