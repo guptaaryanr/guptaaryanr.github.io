@@ -82,7 +82,7 @@
         },
         thermobench: {
             eyebrow: 'Featured work / scientific ML',
-            title: 'ThermoBench',
+            title: 'ThermoBench-Consist',
             body: [
                 'This came out of a model that looked decent by ordinary prediction error and then fell apart when a VLE solver asked for the shape and derivatives of the learned thermodynamic surface.',
                 'ThermoBench checks physical consistency in pure-fluid EOS surrogates. The motivating VLE study involved a mixture, so the current benchmark does not claim to solve that original problem.'
@@ -91,7 +91,7 @@
         },
         trajectory: {
             eyebrow: 'Featured work / nonlinear dynamics',
-            title: 'Trajectory only regime detection',
+            title: 'Trajectory-Only Structural Regime Detection',
             body: [
                 'The paper tests full-state trajectories from two deterministic benchmark families across ordered parameter sweeps. The detector sees no governing equations, regime labels, or model-specific transition definitions.',
                 'I let the detector pick a boundary from the trajectories, then compared it with a separately defined transition.'
@@ -100,7 +100,7 @@
         },
         wavesleuth: {
             eyebrow: 'Featured work / inverse problems',
-            title: 'WaveSleuth',
+            title: 'WaveSleuth-Devito',
             body: [
                 'I wanted to learn Devito properly, so I built a small inverse problem around it. Hide a structure in a two dimensional acoustic medium, collect sparse observations, and try to reconstruct what you cannot see.',
                 'The released playground includes several acquisition geometries, inversion baselines, blind challenges, active sensing, uncertainty summaries, and scoring.'
