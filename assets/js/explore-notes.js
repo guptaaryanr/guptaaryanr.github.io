@@ -117,7 +117,7 @@
             href: 'research.html?mode=read#ocean-identifiability-title'
         },
         'measurement-compiler': {
-            eyebrow: "Scientific software · Unreleased prototype",
+            eyebrow: "Scientific software · Unreleased research prototype",
             title: "Measurement Compiler",
             body: ["I built a research system for evaluating physical measurement procedures, with a local application prototype and structured evaluation workflows. It is not a released product or a general-purpose validated measurement instrument."],
             href: 'research.html?mode=read#measurement-compiler-title'
