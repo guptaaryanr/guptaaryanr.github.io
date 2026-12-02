@@ -104,6 +104,15 @@
             ],
             href: 'research.html?mode=read#costgate-title'
         },
+        hypernetwork: {
+            eyebrow: 'Neural computation / completed feasibility study',
+            title: 'Hypernetwork+',
+            body: [
+                'I tested whether a frozen neural model could be reconfigured to improve its computations, without training the proposed full organiser.',
+                'Across 15,240 fixed evaluations I found repeatable static improvements and reproducible response relationships, but no reliable dynamic advantage over strong static alternatives. I closed the architecture investigation and documented the results.'
+            ],
+            href: 'research.html?mode=read#hypernetwork-title'
+        },
         'co2-selectivity': {
             eyebrow: "Computational chemistry · Ongoing",
             title: "Molecular Selectivity for CO₂ Capture",

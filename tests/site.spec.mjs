@@ -151,6 +151,7 @@ test('Explore field notes link to the precise experience or project', async ({ p
         nanosatellites: 'work.html?mode=read#mitee',
         architecture: 'research.html?mode=read#processor-project',
         houston: 'work.html?mode=read#technip',
+        hypernetwork: 'research.html?mode=read#hypernetwork-title',
     };
     for (const [key, href] of Object.entries(destinations)) {
         const link = page.locator(`[data-explore-key="${key}"]`);
