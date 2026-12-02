@@ -108,8 +108,7 @@
             eyebrow: 'Neural computation / completed feasibility study',
             title: 'Hypernetwork+',
             body: [
-                'I tested whether a frozen neural model could be reconfigured to improve its computations, without training the proposed full organiser.',
-                'Across 15,240 fixed evaluations I found repeatable static improvements and reproducible response relationships, but no reliable dynamic advantage over strong static alternatives. I closed the architecture investigation and released the research code, numerical evidence and technical reports as v1.0.0.'
+                'I found repeatable gains from fixed changes to a frozen model, but choosing a change for each problem did not reliably beat static alternatives. The completed study is available as a public research release.'
             ],
             href: 'research.html?mode=read#hypernetwork-title'
         },
