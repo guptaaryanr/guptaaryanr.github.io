@@ -193,14 +193,22 @@ for (const width of [320, 390, 600, 820, 1020, 1021, 1440]) {
       expect(problem.h1, `${location}: missing heading`).toBe(true);
       expect(problem.scroll, `${location}: horizontal overflow`).toBeLessThanOrEqual(problem.width + 2);
       if (location === '/research.html') {
-        const strip = page.locator('.metric-strip');
-        await expect(strip).toBeVisible();
-        const metrics = await strip.evaluate(el => ({
-          cols: getComputedStyle(el).gridTemplateColumns.split(' ').length,
-          overflow: [...el.querySelectorAll('span')].filter(cell => cell.scrollWidth > cell.clientWidth + 3).length,
-        }));
-        expect(metrics.overflow, 'Research challenge score labels').toBe(0);
-        if (width <= 700) expect(metrics.cols).toBe(2);
+        const strips = page.locator('.metric-strip');
+        const count = await strips.count();
+        expect(count).toBeGreaterThan(0);
+
+        for (let i = 0; i < count; i++) {
+          const strip = strips.nth(i);
+          await expect(strip).toBeVisible();
+
+          const metrics = await strip.evaluate(el => ({
+            cols: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+            overflow: [...el.querySelectorAll('span')].filter(cell => cell.scrollWidth > cell.clientWidth + 3).length,
+          }));
+
+          expect(metrics.overflow, `Research metric strip ${i + 1}: overflowing labels`).toBe(0);
+          if (width <= 700) expect(metrics.cols).toBe(2);
+        }
       }
     }
   });
