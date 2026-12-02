@@ -109,7 +109,7 @@
             title: 'Hypernetwork+',
             body: [
                 'I tested whether a frozen neural model could be reconfigured to improve its computations, without training the proposed full organiser.',
-                'Across 15,240 fixed evaluations I found repeatable static improvements and reproducible response relationships, but no reliable dynamic advantage over strong static alternatives. I closed the architecture investigation and documented the results.'
+                'Across 15,240 fixed evaluations I found repeatable static improvements and reproducible response relationships, but no reliable dynamic advantage over strong static alternatives. I closed the architecture investigation and released the research code, numerical evidence and technical reports as v1.0.0.'
             ],
             href: 'research.html?mode=read#hypernetwork-title'
         },
