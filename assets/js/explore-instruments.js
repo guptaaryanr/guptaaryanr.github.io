@@ -12,19 +12,21 @@
         const receivers = [.18, .31, .44, .57, .70, .83].map(y => ({ x: .88, y }));
         let anomaly = { x: .61, y: .47, r: .09 };
         let pulseStart = -1, raf = 0;
-        const palette = { warm:'#8d4d38', accent:'#31506e', paper:'#f8f5ee' };
+        const lightPalette = { warm:'#8d4d38', accent:'#31506e', paper:'#f8f5ee', bands:['#ebe7dd','#dedbd2','#d0d2cd','#bcc4c5'], warmRGB:'141,77,56', accentRGB:'49,80,110' };
+        const darkPalette = { warm:'#dda58a', accent:'#a1bfdf', paper:'#252d30', bands:['#303b3e','#384649','#435255','#4d6065'], warmRGB:'221,165,138', accentRGB:'161,191,223' };
         function drawWave(now = 0) {
+            const palette = document.documentElement.dataset.theme === 'dark' ? darkPalette : lightPalette;
             const w = waveCanvas.width, h = waveCanvas.height;
             ctx.clearRect(0, 0, w, h); ctx.fillStyle = palette.paper; ctx.fillRect(0, 0, w, h);
-            const bands = [{y:.18,c:'#ebe7dd'},{y:.37,c:'#dedbd2'},{y:.58,c:'#d0d2cd'},{y:.78,c:'#bcc4c5'}];
+            const bands = [.18,.37,.58,.78].map((y,i) => ({y,c:palette.bands[i]}));
             bands.forEach((b, idx) => { ctx.beginPath();ctx.moveTo(0,b.y*h);for(let x=0;x<=w;x+=12){const y=(b.y+.025*Math.sin(x/85+idx*1.2))*h;ctx.lineTo(x,y);}ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=b.c;ctx.fill(); });
-            ctx.fillStyle='rgba(141,77,56,.62)';ctx.beginPath();ctx.ellipse(anomaly.x*w,anomaly.y*h,anomaly.r*w,anomaly.r*h*.72,.3,0,Math.PI*2);ctx.fill();
+            ctx.fillStyle=`rgba(${palette.warmRGB},.62)`;ctx.beginPath();ctx.ellipse(anomaly.x*w,anomaly.y*h,anomaly.r*w,anomaly.r*h*.72,.3,0,Math.PI*2);ctx.fill();
             ctx.fillStyle=palette.warm;ctx.beginPath();ctx.arc(source.x*w,source.y*h,7,0,Math.PI*2);ctx.fill();
             receivers.forEach(r => { ctx.fillStyle=palette.accent;ctx.beginPath();ctx.moveTo(r.x*w,r.y*h-6);ctx.lineTo(r.x*w-6,r.y*h+5);ctx.lineTo(r.x*w+6,r.y*h+5);ctx.closePath();ctx.fill(); });
             if (pulseStart > 0) {
                 const t=(now-pulseStart)/1000,maxR=w*.92,rr=t*205;
-                for(let j=0;j<3;j++){const r=rr-j*34;if(r>0&&r<maxR){ctx.strokeStyle=`rgba(141,77,56,${Math.max(0,.48-r/maxR*.42)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(source.x*w,source.y*h,r,0,Math.PI*2);ctx.stroke();}}
-                if(t>1.7){ctx.strokeStyle='rgba(49,80,110,.78)';ctx.setLineDash([7,6]);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(anomaly.x*w+7,anomaly.y*h-3,anomaly.r*w*1.08,anomaly.r*h*.8,.28,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
+                for(let j=0;j<3;j++){const r=rr-j*34;if(r>0&&r<maxR){ctx.strokeStyle=`rgba(${palette.warmRGB},${Math.max(0,.48-r/maxR*.42)})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(source.x*w,source.y*h,r,0,Math.PI*2);ctx.stroke();}}
+                if(t>1.7){ctx.strokeStyle=`rgba(${palette.accentRGB},.78)`;ctx.setLineDash([7,6]);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(anomaly.x*w+7,anomaly.y*h-3,anomaly.r*w*1.08,anomaly.r*h*.8,.28,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
                 if(t<2.4 && !reduceMotion) raf=requestAnimationFrame(drawWave); else pulseStart=-1;
             }
         }
@@ -55,6 +57,9 @@
             if (document.hidden) stopWave();
         });
 
+        window.addEventListener('site-theme-change', () => {
+            if (pulseStart <= 0) drawWave();
+        });
         drawWave();
     }
 

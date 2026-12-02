@@ -1,5 +1,30 @@
 // Shared navigation and home-mode handling.
 (() => {
+    const root = document.documentElement;
+    const themeKey = 'aryan-site-theme';
+    const themeButton = document.createElement('button');
+    themeButton.type = 'button';
+    themeButton.className = 'theme-toggle';
+    themeButton.setAttribute('aria-label', 'Dark mode');
+    const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
+    const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14.2A9 9 0 0 1 9.8 3.1 9 9 0 1 0 20.9 14.2Z"/></svg>';
+    function setTheme(value, persist = false) {
+        const dark = value === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeButton.innerHTML = dark ? sun : moon;
+        if (persist) { try { localStorage.setItem(themeKey, root.dataset.theme); } catch (_) {} }
+        window.dispatchEvent(new Event('site-theme-change'));
+    }
+    let storedTheme = root.dataset.theme;
+    try { storedTheme = localStorage.getItem(themeKey) || storedTheme; } catch (_) {}
+    setTheme(storedTheme);
+    const modeSwitch = document.querySelector('.site-header .mode-switch');
+    if (modeSwitch) modeSwitch.after(themeButton);
+    themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+    window.addEventListener('storage', event => { if (event.key === themeKey) setTheme(event.newValue); });
+
     document.querySelectorAll('#year').forEach(el => {
         el.textContent = new Date().getFullYear();
     });
