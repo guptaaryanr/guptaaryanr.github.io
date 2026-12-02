@@ -43,8 +43,25 @@
             }
             ctx.stroke();
         }
+        // A fixed, quiet starfield: no twinkling, timers or random changes on pointer movement.
+        let seed = 271828;
+        const sample = () => {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            return seed / 4294967296;
+        };
+        const stars = Array.from({ length: 92 }, () => ({
+            x: sample(), y: sample(), radius: .35 + .7 * sample(), opacity: .14 + .34 * sample()
+        }));
         function drawTerrain() {
             ctx.clearRect(0, 0, w, h);
+            if (document.documentElement.dataset.theme === 'dark') {
+                for (const star of stars) {
+                    ctx.beginPath();
+                    ctx.fillStyle = `rgba(218,229,235,${star.opacity})`;
+                    ctx.arc(star.x * w, star.y * h, star.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
             ctx.lineWidth = 1;
             ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--theme-terrain').trim() || 'rgba(38,48,56,.105)';
             contours.forEach(c => { for (let i = 0; i < 8; i++) drawLoop(c, i); });
