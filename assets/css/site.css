@@ -1972,3 +1972,44 @@ html {
     :root[data-theme="dark"] .puzzle-light.on { background: #e6c87e !important; }
 }
 @media print { .theme-toggle { display: none !important; } }
+
+/* Night hike: keep the same terrain geometry, with moonlight and warm field notes. */
+@media screen {
+    :root[data-theme="dark"] .field-hero {
+        background: radial-gradient(ellipse at 79% 12%, rgba(131,166,191,.13), transparent 48%),
+            linear-gradient(145deg,#202a31 0%,#192228 65%,#141c23 100%);
+    }
+    :root[data-theme="dark"] .trail-world {
+        background: radial-gradient(ellipse at 72% 10%, rgba(117,151,173,.045), transparent 40%),
+            linear-gradient(#1a2227,#1e2528 22%,#191f23 64%,#1c2326);
+    }
+    :root[data-theme="dark"] .trail-route-progress {
+        filter: drop-shadow(0 0 3px rgba(221,165,138,.28));
+    }
+    :root[data-theme="dark"] .field-note-sheet {
+        background: radial-gradient(ellipse at 0% 0%, rgba(221,165,138,.075), transparent 70%),
+            linear-gradient(rgba(204,218,228,.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(204,218,228,.025) 1px, transparent 1px), #282a28;
+        background-size: auto, 2.6rem 2.6rem, 2.6rem 2.6rem, auto;
+    }
+    :root[data-theme="dark"] .field-scrap-note,
+    :root[data-theme="dark"] .margin-note {
+        background: linear-gradient(135deg,#37342c,#2e2e29);
+    }
+    :root[data-theme="dark"] .instrument {
+        background: linear-gradient(145deg,#293237,#21292c);
+    }
+    :root[data-theme="dark"] .trail-stage.is-active .trail-pin {
+        box-shadow: 0 0 0 .35rem rgba(221,165,138,.1), 0 0 1rem rgba(221,165,138,.15);
+    }
+}
+@media (max-width: 860px) {
+    .site-header .nav-shell { flex-wrap: wrap; }
+    .site-header .brand { order: 1; }
+    .site-header .mode-switch { order: 2; }
+    .site-header.field-header .nav-toggle, .site-header .nav-toggle { order: 4; }
+    .site-header.field-header .nav-stack, .site-header .site-nav { order: 5; }
+}
+@media (max-width: 360px) and (pointer: coarse) {
+    .theme-toggle { width: 44px; height: 44px; }
+}
