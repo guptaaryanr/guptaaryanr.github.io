@@ -46,7 +46,7 @@
         function drawTerrain() {
             ctx.clearRect(0, 0, w, h);
             ctx.lineWidth = 1;
-            ctx.strokeStyle = 'rgba(38,48,56,.105)';
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--theme-terrain').trim() || 'rgba(38,48,56,.105)';
             contours.forEach(c => { for (let i = 0; i < 8; i++) drawLoop(c, i); });
         }
         hero.addEventListener('pointermove', e => {
@@ -56,6 +56,7 @@
         });
         hero.addEventListener('pointerleave', () => { pointer.active = false; drawTerrain(); });
         window.addEventListener('resize', resizeTerrain);
+        window.addEventListener('site-theme-change', drawTerrain);
         window.addEventListener('site-mode-change', event => { if (event.detail?.mode === 'explore') requestAnimationFrame(resizeTerrain); });
         resizeTerrain();
     }
