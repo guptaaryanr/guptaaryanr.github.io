@@ -2059,3 +2059,70 @@ html {
 }
 body[data-page="read"] { min-height: 100svh; display: flex; flex-direction: column; }
 body[data-page="read"] > main { flex: 1; }
+
+/* Shared shape language: text actions are pills; icon-only controls are circles.
+   Keep scientific plots and the trail's underlying diagram geometry intact. */
+button,
+.action-button,
+.trail-link,
+.trail-text-link {
+    border-radius: 999px;
+}
+.nav-toggle,
+.theme-toggle,
+.field-note-close,
+.puzzle-light {
+    border-radius: 50%;
+}
+.field-note-close { width: 44px; height: 44px; }
+.skip-link { border-radius: 999px; }
+
+/* Softer Explore surfaces without moving the plotted data or connectors. */
+#explore-content :is(.trail-link, .trail-text-link),
+.field-note-actions .trail-text-link {
+    max-width: 100%;
+    border: 1px solid var(--line-strong);
+    padding: .5rem .85rem;
+    line-height: 1.4;
+}
+#explore-content .trail-link { border-color: var(--ink); }
+#explore-content :is(.trail-link, .trail-text-link):hover,
+.field-note-actions .trail-text-link:hover { border-color: var(--warm); }
+#explore-content .plain-mode-link,
+.field-note-stay,
+#explore-content .side-path-inner button:not(.puzzle-light) {
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: .5rem .85rem;
+    line-height: 1.4;
+}
+#explore-content .plain-mode-link:hover,
+.field-note-stay:hover,
+#explore-content .side-path-inner button:not(.puzzle-light):hover {
+    border-color: var(--warm);
+    color: var(--ink);
+}
+#explore-content :is(.branch-tag, .thread, .trail-readout) { border-radius: 999px; }
+#explore-content :is(.instrument, .side-path, .trail-interlude, .quiet-thought),
+.field-note-sheet { border-radius: 1.25rem; }
+#explore-content .side-path { border: 1px solid var(--theme-color-70); }
+#explore-content .side-path > summary { border-radius: inherit; }
+#explore-content .side-path[open] > summary { border-radius: 1.25rem 1.25rem 0 0; }
+#explore-content .side-path-inner {
+    border-radius: 0 0 1.25rem 1.25rem;
+    background: var(--theme-color-73);
+    gap: .4rem;
+    padding: .4rem;
+}
+#explore-content .side-path-inner article {
+    border-radius: .9rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+#explore-content .wave-instrument > canvas { border-radius: 1.2rem 1.2rem 0 0; }
+#explore-content .thermo-instrument .check-row { border-radius: 0 0 1.2rem 1.2rem; }
+#explore-content .thermo-instrument .check-row > :first-child { border-bottom-left-radius: 1.2rem; }
+#explore-content .thermo-instrument .check-row > :last-child { border-bottom-right-radius: 1.2rem; }
+#explore-content :is(.margin-note, .mini-photo, .field-photo-card img) { border-radius: .85rem; }
+#explore-content .mini-photo img { border-radius: .5rem; }
+#explore-content .field-photo-card::before,
+.field-note-sheet::before { border-radius: .18rem; }

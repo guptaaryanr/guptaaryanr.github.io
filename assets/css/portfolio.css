@@ -270,3 +270,18 @@ body.catalog-page .credentials-list .catalog-card { display: grid; grid-template
 /* Keep the flagship overview genuinely brief; technical abstracts live inside. */
 body.catalog-page .project-dossier .catalog-takeaway { border-left: 0; padding-left: 0; font-size: .94rem; }
 body.catalog-page .catalog-detail-body .project-abstract { margin-bottom: 1rem; }
+
+/* Rounded controls on the reading catalogue and trail shortcuts. */
+.catalog-actions button,
+.catalog-search input,
+body.catalog-page .section-rail a,
+.explore-jump a,
+.catalog-detail > summary,
+.home-more > summary {
+    border-radius: 999px;
+}
+.catalog-detail > summary:hover,
+.home-more > summary:hover { background: var(--bg); }
+.catalog-detail > summary,
+.home-more > summary { padding-inline: .5rem; }
+body.catalog-page .project-evidence { border-radius: .85rem; }

@@ -261,3 +261,27 @@ test('Explore shortcuts open field notes on demand', async ({ page }) => {
     await expect(page.locator('#unpublished-trail')).toHaveAttribute('open', '');
     await expect(page.locator('[data-explore-key="hypernetwork"]')).toBeVisible();
 });
+
+test('text actions are rounded and icon controls are circular in both modes', async ({ page }) => {
+    await page.goto('/index.html?mode=read');
+    const radius = async locator => locator.evaluate(el => getComputedStyle(el).borderTopLeftRadius);
+    for (const action of await page.locator('#read-content .action-button').all()) {
+        expect(await radius(action)).toBe('999px');
+    }
+    expect(await radius(page.locator('.theme-toggle'))).toBe('50%');
+    await page.goto('/research.html');
+    for (const action of await page.locator('.catalog-actions button').all()) {
+        expect(await radius(action)).toBe('999px');
+    }
+    await page.goto('/cv.html');
+    for (const action of await page.locator('.action-button').all()) {
+        expect(await radius(action)).toBe('999px');
+    }
+    await page.goto('/index.html?mode=explore');
+    for (const selector of ['.trail-link', '.plain-mode-link', '.explore-jump a', '#wave-fire', '.footer-read-button', '.branch-tag']) {
+        expect(await radius(page.locator(selector).first())).toBe('999px');
+    }
+    for (const selector of ['.instrument', '.side-path', '.trail-interlude', '.field-note-sheet']) {
+        expect(await radius(page.locator(selector).first())).toBe('20px');
+    }
+});
