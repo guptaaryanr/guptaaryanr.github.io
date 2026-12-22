@@ -424,3 +424,15 @@ body.catalog-page .project-evidence { border-radius: .85rem; }
         .portfolio-profile-links a { min-height: 44px; }
     }
 }
+
+/* Keep the year range intact and avoid an orphaned fifth profile action. */
+@media screen {
+    .portfolio-now .portfolio-date {
+        display: inline;
+        white-space: nowrap;
+    }
+    @media (min-width: 901px) {
+        .portfolio-profile-links { gap: .25rem; }
+        .portfolio-profile-links a { padding-inline: .35rem; font-size: .73rem; }
+    }
+}
