@@ -27,7 +27,7 @@ test('day is the default; night changes both canvases and survives navigation', 
   await expect(root).toHaveAttribute('data-theme', 'light');
   await page.reload();
   await expect(root).toHaveAttribute('data-theme', 'light');
-  expect(await root.evaluate(el => getComputedStyle(el).getPropertyValue('--bg').trim())).toBe('#f3f1ec');
+  expect(await root.evaluate(el => getComputedStyle(el).getPropertyValue('--bg').trim())).toBe('#eef3e9');
 });
 
 for (const width of [320, 390, 820, 1440]) {
@@ -78,5 +78,60 @@ test('Explore has a blue day sky, a genuinely dark starfield and forest margins'
   expect(await edge()).not.toBe(dayEdge);
   expect(await repeat()).toBe('repeat-y, repeat-y, no-repeat, no-repeat');
   await page.goto('/index.html?mode=read');
-  expect(await page.locator('body').evaluate(el => getComputedStyle(el).getPropertyValue('--bg').trim())).toBe('#171a1e');
+  expect(await page.locator('body').evaluate(el => getComputedStyle(el).getPropertyValue('--bg').trim())).toBe('#101e29');
+});
+
+for (const theme of ['light', 'dark']) {
+  test('journal palette and modal geometry in ' + theme, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 920 });
+    await page.goto('/index.html?mode=read');
+    if (theme === 'dark') await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+    const bg = () => page.locator('body').evaluate(e => getComputedStyle(e).getPropertyValue('--bg').trim());
+    const read = theme === 'dark' ? '#101e29' : '#eef3e9';
+    const explore = theme === 'dark' ? '#0a1724' : '#e8efdf';
+    expect(await bg()).toBe(read);
+    expect(await page.locator('.portfolio-hero').evaluate(e => getComputedStyle(e).backgroundImage)).toContain('radial-gradient');
+    await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    expect(await bg()).toBe(explore);
+    const summary = page.locator('#unpublished-trail > summary');
+    expect(await summary.evaluate(e => getComputedStyle(e).borderTopLeftRadius)).toBe('20px');
+    await page.locator('.explore-jump a[href="#unpublished-trail"]').click();
+    const trigger = page.locator('[data-explore-key="hypernetwork"]');
+    await expect(trigger).toBeVisible();
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Hypernetwork+' });
+    await expect(dialog).toBeVisible();
+    const geometry = await dialog.evaluate(e => ({
+      horizontal: e.scrollWidth - e.clientWidth,
+      vertical: e.scrollHeight - e.clientHeight,
+      radius: getComputedStyle(e).borderTopLeftRadius,
+      transform: getComputedStyle(e.querySelector('.field-note-sheet')).transform
+    }));
+    expect(geometry.horizontal).toBeLessThanOrEqual(1);
+    expect(geometry.vertical).toBeLessThanOrEqual(1);
+    expect(geometry.radius).toBe('20px');
+    expect(geometry.transform).toBe('none');
+    await page.getByRole('button', { name: 'Keep exploring' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await page.getByRole('button', {name: 'Read', exact: true}).click();
+    expect(await bg()).toBe(read);
+    for (const path of ['/research.html', '/work.html', '/cv.html']) {
+      await page.goto(path);
+      expect(await bg()).toBe(read);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    }
+  });
+}
+
+test('short field note fits narrow mobile without horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/index.html?mode=explore');
+  await page.locator('.explore-jump a[href="#unpublished-trail"]').click();
+  await page.locator('[data-explore-key="hypernetwork"]').click();
+  const dialog = page.getByRole('dialog', { name: 'Hypernetwork+' });
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate(e => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
 });

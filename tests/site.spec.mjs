@@ -112,14 +112,21 @@ test('reduced-motion preference keeps navigation usable', async ({ page }) => {
     await expect(page.locator('#read-content')).toBeVisible();
 });
 
-test('critical and serious accessibility findings are absent', async ({ page }) => {
-    for (const path of ['/index.html?mode=explore', '/index.html?mode=read', '/research.html', '/work.html', '/cv.html']) {
-        await page.goto(path);
-        const results = await new AxeBuilder({ page }).analyze();
-        const important = results.violations.filter(v => ['critical', 'serious'].includes(v.impact));
-        expect(important.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), path).toEqual([]);
-    }
-});
+for (const theme of ['light', 'dark']) {
+    test('critical and serious accessibility findings are absent in ' + theme, async ({ page }) => {
+        test.setTimeout(90_000);
+        if (theme === 'dark') {
+            await page.goto('/index.html?mode=read');
+            await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+        }
+        for (const path of ['/index.html?mode=explore', '/index.html?mode=read', '/research.html', '/work.html', '/cv.html']) {
+            await page.goto(path);
+            const results = await new AxeBuilder({ page }).analyze();
+            const important = results.violations.filter(v => ['critical', 'serious'].includes(v.impact));
+            expect(important.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), theme + ' ' + path).toEqual([]);
+        }
+    });
+}
 
 for (const width of [320, 390, 768, 1440]) {
     test(`deep links clear the sticky header at ${width}px`, async ({ page }) => {

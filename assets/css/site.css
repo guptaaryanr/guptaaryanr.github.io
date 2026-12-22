@@ -1,18 +1,18 @@
-/* Theme tokens: light values reproduce the original stylesheet. */
+/* Shared field-journal colour tokens. Explore adds its own landscape-specific tones. */
 :root {
-    --theme-color-1: #f3f1ec;
-    --theme-color-2: #fbfaf7;
-    --theme-color-3: #11151b;
-    --theme-color-4: #343a43;
-    --theme-color-5: #60646b;
-    --theme-color-6: #d7d3ca;
-    --theme-color-7: #b9b4aa;
-    --theme-color-8: #233f67;
-    --theme-color-9: #dfe6ef;
-    --theme-color-10: #8d4d38;
+    --theme-color-1: #eef3e9;
+    --theme-color-2: #fbfdf7;
+    --theme-color-3: #183932;
+    --theme-color-4: #304a44;
+    --theme-color-5: #4d665f;
+    --theme-color-6: #cbd9ce;
+    --theme-color-7: #8ca79a;
+    --theme-color-8: #1c5966;
+    --theme-color-9: #dbece8;
+    --theme-color-10: #894e27;
     --theme-color-11: rgba(17,21,27,.025);
-    --theme-color-12: rgba(185,180,170,.7);
-    --theme-color-13: rgba(243,241,236,.92);
+    --theme-color-12: rgba(140,167,154,.7);
+    --theme-color-13: rgba(238,243,233,.94);
     --theme-color-14: rgba(251,250,247,.8);
     --theme-color-15: rgba(251,250,247,.72);
     --theme-color-16: rgba(35,63,103,.05);
@@ -23,7 +23,7 @@
     --theme-color-21: #315f4b;
     --theme-color-22: rgba(17,21,27,.16);
     --theme-color-23: rgba(255,255,255,.45);
-    --theme-color-24: rgba(248,246,240,.78);
+    --theme-color-24: rgba(251,253,247,.86);
     --theme-color-25: rgba(244,241,232,.74);
     --theme-color-26: rgba(63,59,50,.12);
     --theme-color-27: #f2eee4;
@@ -113,19 +113,19 @@
 @media screen {
     :root[data-theme="dark"] {
         color-scheme: dark;
-        --theme-color-1: #171a1e;
-        --theme-color-2: #21252a;
-        --theme-color-3: #eeebe3;
-        --theme-color-4: #c7cbd0;
-        --theme-color-5: #a8adb4;
-        --theme-color-6: #363b42;
-        --theme-color-7: #59616a;
-        --theme-color-8: #a1bfdf;
-        --theme-color-9: #2a394a;
-        --theme-color-10: #dda58a;
+        --theme-color-1: #101e29;
+        --theme-color-2: #1b3037;
+        --theme-color-3: #eff5ed;
+        --theme-color-4: #cbded9;
+        --theme-color-5: #acc5c0;
+        --theme-color-6: #385456;
+        --theme-color-7: #74958f;
+        --theme-color-8: #abdce5;
+        --theme-color-9: #294b52;
+        --theme-color-10: #f1bc7d;
         --theme-color-11: rgba(204,218,228,.025);
-        --theme-color-12: rgba(89,97,106,.7);
-        --theme-color-13: rgba(23,26,30,.92);
+        --theme-color-12: rgba(116,149,143,.55);
+        --theme-color-13: rgba(16,30,41,.95);
         --theme-color-14: rgba(33,37,42,.8);
         --theme-color-15: rgba(33,37,42,.72);
         --theme-color-16: rgba(161,191,223,.05);
@@ -136,7 +136,7 @@
         --theme-color-21: #8dc7a7;
         --theme-color-22: rgba(204,218,228,.16);
         --theme-color-23: rgba(79,92,103,.45);
-        --theme-color-24: rgba(42,48,51,.78);
+        --theme-color-24: rgba(27,48,55,.88);
         --theme-color-25: rgba(27,34,38,.74);
         --theme-color-26: rgba(161,179,177,.12);
         --theme-color-27: #1a2023;
@@ -1958,7 +1958,7 @@ html {
 @media screen {
     :root[data-theme="dark"] .site-footer { background: #11161b; }
     :root[data-theme="dark"] .skip-link { color: var(--paper); }
-    :root[data-theme="dark"] .action-button:hover { color: #171a1e; }
+    :root[data-theme="dark"] .action-button:hover { color: #101e29; }
     :root[data-theme="dark"] .project-result img,
     :root[data-theme="dark"] .project-media img,
     :root[data-theme="dark"] .project-evidence img,
@@ -1966,7 +1966,7 @@ html {
     :root[data-theme="dark"] .field-photo-card img,
     :root[data-theme="dark"] .mini-photo { box-shadow: 0 1.2rem 3rem rgba(0,0,0,.32); }
     :root[data-theme="dark"] .mode-switch button[aria-pressed="true"],
-    :root[data-theme="dark"] .mode-switch span[aria-current="page"] { color: #171a1e; }
+    :root[data-theme="dark"] .mode-switch span[aria-current="page"] { color: #101e29; }
     :root[data-theme="dark"] .trail-stage.is-active .trail-pin span { color: #222326; }
     :root[data-theme="dark"] .instrument { box-shadow: 0 1.7rem 5rem rgba(0,0,0,.23); }
     :root[data-theme="dark"] .puzzle-light.on { background: #e6c87e !important; }
@@ -2127,8 +2127,7 @@ button,
 #explore-content .field-photo-card::before,
 .field-note-sheet::before { border-radius: .18rem; }
 
-/* Explore is a landscape, not a beige/dark recolouring of the reading site.
-   Only the interactive trail receives the woodland palette. */
+/* Explore is a landscape; the reading site uses quieter related colours. */
 @media screen {
     body[data-site-mode="explore"] {
         --bg: #e8efdf;
@@ -2247,12 +2246,12 @@ button,
         content: "";
         position: absolute;
         z-index: -1;
-        inset: -1rem -1.25rem;
-        background: radial-gradient(ellipse at 37% 44%, rgba(223,241,244,.46) 0%, rgba(223,241,244,.20) 45%, transparent 78%);
+        inset: -15% -12%;
+        background: radial-gradient(ellipse closest-side at 50% 50%, rgba(223,241,244,.42), rgba(223,241,244,.16) 65%, transparent 100%);
         pointer-events: none;
     }
     :root[data-theme="dark"] #explore-content .field-intro::before {
-        background: radial-gradient(ellipse at 37% 44%, rgba(5,12,27,.64) 0%, rgba(5,12,27,.34) 48%, transparent 80%);
+        background: radial-gradient(ellipse closest-side at 50% 50%, rgba(5,12,27,.53), rgba(5,12,27,.20) 65%, transparent 100%);
     }
     #explore-content .field-actions :is(.trail-link, .plain-mode-link) {
         background: var(--paper);
@@ -2273,9 +2272,9 @@ button,
         padding: .55rem .9rem;
     }
     #explore-content .field-compass {
-        background: var(--theme-color-37);
+        background: transparent;
         padding: .35rem;
-        border-radius: 50%;
+        border-radius: 0;
     }
     #explore-content .field-compass span { color: var(--ink-soft); }
     #explore-content .explore-jump { position: relative; }
@@ -2312,5 +2311,88 @@ button,
         :root body[data-site-mode="explore"] .trail-world {
             background-size: 2.75rem auto, 2.75rem auto, 100% 100%, 100% 100%;
         }
+    }
+}
+
+/* Shared journal polish: calm light/dark surfaces, rounded interactive states. */
+@media screen {
+    html { scrollbar-color: var(--line-strong) var(--bg); }
+    body:not([data-site-mode="explore"]) {
+        background: var(--bg);
+    }
+    .site-header { border-bottom-color: var(--line); }
+    body[data-site-mode="explore"] .field-header {
+        background: var(--theme-color-13);
+    }
+    .site-footer {
+        background: #183932;
+        color: #f0f5ed;
+    }
+    :root[data-theme="dark"] .site-footer {
+        background: #0b1922;
+    }
+    .footer-note, .footer-meta { color: #b8d0c9; }
+    .contact a { color: #eff5ed; border-color: #75938a; }
+    .skip-link { background: var(--ink); color: var(--paper); }
+    .action-button:hover { color: var(--paper); }
+    :root[data-theme="dark"] .action-button:hover { color: var(--bg); }
+    :root[data-theme="dark"] .mode-switch :is(button[aria-pressed="true"], span[aria-current="page"]) {
+        color: var(--bg);
+    }
+    .mode-switch :is(button[aria-pressed="true"], span[aria-current="page"]) { font-weight: 700; }
+    .mode-switch button:not([aria-pressed="true"]):hover, .mode-switch a:hover {
+        background: var(--accent-soft);
+    }
+    .theme-toggle:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .nav-toggle:hover { background: var(--accent-soft); }
+    /* The whole drawer uses a single surface: no square summary peeking past its border. */
+    #explore-content .side-path { overflow: clip; }
+    #explore-content .side-path > summary {
+        border-radius: 1.25rem;
+        background: var(--theme-color-73);
+        align-items: center;
+    }
+    #explore-content .side-path[open] > summary { border-radius: 1.25rem 1.25rem 0 0; }
+    #explore-content .side-path > summary:hover { background: var(--accent-soft); }
+    #explore-content .side-path > summary:focus-visible { outline-offset: -4px; }
+    #explore-content .instrument-slider input { border-radius: 999px; }
+    #explore-content .field-compass { opacity: 1; }
+    #explore-content .field-compass span {
+        color: var(--ink);
+        background: var(--paper);
+        border-radius: 999px;
+        padding: .08rem .4rem;
+    }
+    /* Keep the sheet straight inside the native scroll container; the previous
+       rotated sheet and protruding tape forced scrollbars even on short notes. */
+    .field-note-dialog {
+        border: 1px solid var(--line-strong);
+        border-radius: 1.25rem;
+        background: var(--paper);
+        max-height: min(82dvh, 42rem);
+        overflow: auto;
+        overflow-x: hidden;
+        scrollbar-color: var(--line-strong) var(--paper);
+        box-shadow: 0 1.8rem 6rem var(--theme-color-100);
+    }
+    .field-note-sheet {
+        transform: none;
+        border: 0;
+        border-radius: 1.25rem;
+        box-shadow: none;
+        overflow-wrap: anywhere;
+    }
+    .field-note-sheet::before { top: 0; }
+    .field-note-sheet > .trail-eyebrow { padding-inline-end: 2.5rem; }
+    .field-note-close { display: grid; place-items: center; border: 1px solid var(--line); background: var(--paper); }
+    .field-note-close:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .field-note-stay { background: var(--paper); }
+    .field-note-actions .trail-text-link:hover, .field-note-stay:hover { background: var(--accent-soft); }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .trail-stage.is-active .trail-pin span { color: #172b32; }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .field-scrap-note,
+    :root[data-theme="dark"] body[data-site-mode="explore"] .margin-note {
+        background: #23383a;
+        color: #d4e3da;
+        border-color: var(--line-strong);
     }
 }

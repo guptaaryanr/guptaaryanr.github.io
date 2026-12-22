@@ -285,3 +285,142 @@ body.catalog-page .section-rail a,
 .catalog-detail > summary,
 .home-more > summary { padding-inline: .5rem; }
 body.catalog-page .project-evidence { border-radius: .85rem; }
+
+/* Read remains an evidence-first catalogue, but belongs to the same landscape.
+   A soft paper surface and forest/lake accents replace the previous grey grid. */
+@media screen {
+    body:not([data-site-mode="explore"]) {
+        --journal-wash: #dce9d9;
+        --journal-lake: #d7e9eb;
+        --journal-shadow: rgba(38,80,63,.075);
+        --journal-action: #e5eee3;
+    }
+    :root[data-theme="dark"] body:not([data-site-mode="explore"]) {
+        --journal-wash: #1e3839;
+        --journal-lake: #213747;
+        --journal-shadow: rgba(0,0,0,.18);
+        --journal-action: #28434a;
+    }
+    #read-content .portfolio-hero {
+        margin-top: clamp(1rem, 3vw, 2.3rem);
+        margin-bottom: 1rem;
+        padding: clamp(1.35rem, 3.2vw, 3.2rem);
+        gap: clamp(1.25rem, 4.5vw, 4rem);
+        border: 1px solid var(--line);
+        border-radius: clamp(1.25rem, 2.5vw, 2rem);
+        background: radial-gradient(ellipse at 100% 0%, var(--journal-lake), transparent 65%),
+            linear-gradient(130deg, var(--paper) 8%, var(--journal-wash));
+        box-shadow: 0 .65rem 2.5rem var(--journal-shadow);
+    }
+    #read-content .hero-role { color: var(--accent); }
+    #read-content .portfolio-hero .hero-deck { max-width: 44rem; }
+    #read-content .hero-actions .action-button:not(.primary) { background: var(--paper); border-color: var(--line-strong); }
+    #read-content .hero-actions .action-button:not(.primary):hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+    :root[data-theme="dark"] #read-content .hero-actions .action-button:not(.primary):hover { color: var(--bg); }
+    .portfolio-portrait {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: .6rem;
+        border-radius: 1.15rem;
+        box-shadow: 0 .5rem 1.75rem var(--journal-shadow);
+    }
+    .portfolio-portrait .portrait { border-radius: .8rem; }
+    .portfolio-profile-links { gap: .35rem; margin-top: .65rem; }
+    .portfolio-profile-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: .18rem .56rem;
+        border: 1px solid var(--line);
+        color: var(--accent);
+        font-size: .75rem;
+    }
+    .portfolio-profile-links a:hover { background: var(--accent-soft); border-color: var(--line-strong); }
+    #read-content .portfolio-now { border-top-color: var(--line-strong); }
+    #read-content .portfolio-feature {
+        border: 1px solid var(--line);
+        border-top: 3px solid var(--accent);
+        border-radius: 1.1rem;
+        background: linear-gradient(145deg, var(--paper) 65%, var(--journal-action));
+        box-shadow: 0 .3rem 1.25rem var(--journal-shadow);
+    }
+    #read-content .portfolio-feature .portfolio-card-link {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        border-radius: 999px;
+        padding: .3rem .7rem;
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        text-decoration: none;
+    }
+    #read-content .portfolio-feature .portfolio-card-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .home-more { border-radius: 1.1rem; padding-inline: .85rem; }
+    .home-more > summary, .catalog-detail > summary {
+        padding-inline: .75rem;
+        transition: background-color .15s, color .15s;
+    }
+    .home-more > summary:hover, .catalog-detail > summary:hover,
+    .home-more[open] > summary, .catalog-detail[open] > summary {
+        color: var(--accent);
+        background: var(--journal-action);
+    }
+    body.catalog-page .page-hero {
+        border-bottom: 1px solid var(--line-strong);
+    }
+    body.catalog-page .section-rail a { border-radius: 999px; }
+    body.catalog-page .section-rail a:hover,
+    body.catalog-page .section-rail a:focus-visible { background: var(--accent-soft); color: var(--accent); }
+    .catalog-tools {
+        background: linear-gradient(135deg, var(--paper), var(--journal-action));
+        border-radius: 1.1rem;
+        box-shadow: 0 .25rem 1rem var(--journal-shadow);
+    }
+    .catalog-search input { background: var(--paper); }
+    .catalog-actions button:hover { background: var(--accent-soft); }
+    body.catalog-page .catalog-card {
+        border-radius: 1.1rem;
+        padding-bottom: .65rem;
+        margin-bottom: .9rem;
+        box-shadow: 0 .2rem .8rem var(--journal-shadow);
+    }
+    body.catalog-page .catalog-card:has(> .catalog-detail[open]) { border-color: var(--line-strong); }
+    .catalog-detail { padding-top: .35rem; }
+    .catalog-detail-body { padding-top: .8rem; }
+    .catalog-primary a { text-decoration-thickness: 1px; }
+    body.catalog-page .metric-strip, body.catalog-page .project-evidence {
+        border-radius: .85rem;
+        overflow: clip;
+    }
+    body[data-page="read"] .cv-panel {
+        margin-block: clamp(1.3rem, 4vw, 3.5rem);
+        padding: clamp(1.3rem, 4vw, 4rem);
+        min-height: 0;
+        border: 1px solid var(--line);
+        border-radius: 1.6rem;
+        background: radial-gradient(ellipse at 100% 0%, var(--journal-lake), transparent 75%),
+            linear-gradient(135deg, var(--paper), var(--journal-wash));
+        box-shadow: 0 .65rem 2.5rem var(--journal-shadow);
+    }
+    .cv-aside {
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--paper);
+        padding: 0 1.15rem;
+    }
+    .cv-aside > div:last-child { border-bottom: 0; }
+    @media (max-width: 700px) {
+        #read-content .portfolio-hero { padding: 1.2rem; gap: 1.2rem; }
+        #read-content .portfolio-hero h1 { font-size: clamp(2.55rem, 11vw, 4.1rem); }
+        .portfolio-portrait { max-width: 100%; padding: .6rem; gap: .65rem; }
+        .portfolio-profile-links { margin-top: 0; }
+        .portfolio-profile-links a { padding-inline: .48rem; }
+        #read-content .portfolio-feature .portfolio-card-link { min-height: 44px; }
+    }
+    @media (pointer: coarse) {
+        .portfolio-profile-links a { min-height: 44px; }
+    }
+}
