@@ -22,7 +22,7 @@ for (const viewport of sizes) {
 
     test(`read pages have no horizontal overflow at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);
-        for (const pathname of ['research.html', 'work.html', 'cv.html']) {
+        for (const pathname of ['index.html?mode=read', 'research.html', 'work.html', 'cv.html']) {
             await page.goto('/' + pathname);
             const { viewport: w, scroll } = await page.evaluate(() => ({
                 viewport: document.documentElement.clientWidth,
@@ -175,7 +175,28 @@ test('public portfolio reflects the December 2026 CV and evidence status', async
     await expect(page.locator('#mixture-moments-title')).toBeVisible();
     await expect(page.locator('a[href*="gnn-vle-limits"], a[href*="2509.10565"]')).toHaveCount(0);
     await page.goto('/work.html?mode=read');
-    await expect(page.getByText('Certified SOLIDWORKS Professional (CSWP)')).toBeVisible();
-    await expect(page.getByText('Certified SOLIDWORKS Associate (CSWA-S)')).toBeVisible();
+    await expect(page.getByText('SOLIDWORKS Design Professional (CSWP)')).toBeVisible();
+    await expect(page.getByText('SOLIDWORKS Simulation Associate')).toBeVisible();
     await expect(page.locator('#pathstrider')).toContainText('Jun 2026 to present');
+});
+
+
+test('fresh homepage prioritises Read and preserves Explore deep links', async ({ page }) => {
+    await page.goto('/index.html');
+    await expect(page.locator('#read-content')).toBeVisible();
+    await expect(page.locator('#explore-content')).toBeHidden();
+    await expect(page.locator('.portfolio-feature')).toHaveCount(3);
+    await page.goto('/index.html#trail');
+    await expect(page.locator('#explore-content')).toBeVisible();
+    await expect(page).toHaveURL(/mode=explore#trail/);
+});
+
+test('all selected-work evidence remains accessible without crowding the overview', async ({ page }) => {
+    await page.goto('/research.html');
+    const evidence = page.locator('.project-dossier .project-evidence').first();
+    await expect(evidence).not.toHaveAttribute('open', '');
+    await evidence.locator('summary').click();
+    await expect(evidence).toHaveAttribute('open', '');
+    await expect(page.locator('#unpublished-research .archive-row')).toHaveCount(7);
+    await expect(page.getByRole('heading', { name: 'Completed or paused work' })).toBeVisible();
 });

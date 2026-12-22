@@ -102,9 +102,16 @@
     const explicit = params.get('mode');
     let stored = null;
     try { stored = localStorage.getItem('aryan-site-mode'); } catch (_) { /* Storage optional. */ }
+    // A deep link must reveal its target even when the visitor has another mode saved.
+    let fragmentMode = null;
+    try {
+        const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (target?.closest('.explore-layer')) fragmentMode = 'explore';
+        if (target?.closest('.read-layer')) fragmentMode = 'read';
+    } catch (_) { /* Ignore malformed fragments. */ }
     const initialMode = explicit === 'explore' || explicit === 'read'
         ? explicit
-        : (stored === 'explore' || stored === 'read' ? stored : 'explore');
+        : (fragmentMode || (stored === 'explore' || stored === 'read' ? stored : 'read'));
 
     function setMode(next, { persist = true, fromUser = false } = {}) {
         const mode = next === 'read' ? 'read' : 'explore';
@@ -165,5 +172,5 @@
         });
     });
 
-    setMode(initialMode, { persist: Boolean(explicit) || Boolean(stored) });
+    setMode(initialMode, { persist: Boolean(explicit) || (Boolean(stored) && !fragmentMode) });
 })();

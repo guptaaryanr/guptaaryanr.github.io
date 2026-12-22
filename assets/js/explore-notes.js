@@ -113,19 +113,19 @@
             href: 'research.html?mode=read#hypernetwork-title'
         },
         'co2-selectivity': {
-            eyebrow: "Computational chemistry · Ongoing",
+            eyebrow: "Computational chemistry · Secondary investigation",
             title: "Molecular Selectivity for CO₂ Capture",
-            body: ["I am investigating molecular interactions and competitive adsorption using thermodynamic estimates, electronic-structure calculations and reference-system benchmarks. This is ongoing research, not a claim of a new capture material."],
+            body: ["I am investigating molecular interactions and competitive adsorption using thermodynamic estimates, electronic-structure calculations and reference-system benchmarks. Further work depends on evaluating the existing benchmark and transfer results; this is not a claim of a new capture material."],
             href: 'research.html?mode=read#co2-selectivity-title'
         },
         'ocean-identifiability': {
-            eyebrow: "Geophysical fluid dynamics · Unpublished",
+            eyebrow: "Geophysical fluid dynamics · Observational validation on hold",
             title: "Hidden-State Identifiability in Two-Layer Ocean Dynamics",
             body: ["I used controlled two-layer quasi-geostrophic simulations to investigate hidden-state nonuniqueness and perturbation-energy constraints. The observational feasibility assessment did not establish the independent measurements needed for validation."],
             href: 'research.html?mode=read#ocean-identifiability-title'
         },
         'measurement-compiler': {
-            eyebrow: "Scientific software · Unreleased research prototype",
+            eyebrow: "Scientific software · Unreleased prototype, on hold",
             title: "Measurement Compiler",
             body: ["I built a research system for evaluating physical measurement procedures, with a local application prototype and structured evaluation workflows. It is not a released product or a general-purpose validated measurement instrument."],
             href: 'research.html?mode=read#measurement-compiler-title'
