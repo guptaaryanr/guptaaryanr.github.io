@@ -267,3 +267,6 @@ body.catalog-page .credentials-list .catalog-card { display: grid; grid-template
 .catalog-primary { margin: -.15rem 0 .6rem; }
 .catalog-primary a { display: inline-block; color: var(--accent); font-size: .84rem; font-weight: 700; padding: .3rem 0; text-underline-offset: .18em; }
 .catalog-primary a:hover { color: var(--ink); }
+/* Keep the flagship overview genuinely brief; technical abstracts live inside. */
+body.catalog-page .project-dossier .catalog-takeaway { border-left: 0; padding-left: 0; font-size: .94rem; }
+body.catalog-page .catalog-detail-body .project-abstract { margin-bottom: 1rem; }
