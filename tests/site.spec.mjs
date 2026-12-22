@@ -177,5 +177,5 @@ test('public portfolio reflects the December 2026 CV and evidence status', async
     await page.goto('/work.html?mode=read');
     await expect(page.getByText('Certified SOLIDWORKS Professional (CSWP)')).toBeVisible();
     await expect(page.getByText('Certified SOLIDWORKS Associate (CSWA-S)')).toBeVisible();
-    await expect(page.locator('#pathstrider')).toContainText('Jul 2026 to present');
+    await expect(page.locator('#pathstrider')).toContainText('Jun 2026 to present');
 });

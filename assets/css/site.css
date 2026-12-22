@@ -2013,3 +2013,49 @@ html {
 @media (max-width: 360px) and (pointer: coarse) {
     .theme-toggle { width: 44px; height: 44px; }
 }
+
+/* Final portfolio alignment: preserve the editorial identity while
+   making the first screen and research listings easier to scan. */
+@media (min-width: 1001px) {
+    .home-hero {
+        min-height: 0;
+        padding-block: clamp(3rem, 5vh, 5rem);
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+    .home-hero #hero-title {
+        max-width: 100%;
+        font-size: clamp(2.8rem, 4.4vw, 4.4rem);
+        line-height: 1.04;
+        text-wrap: balance;
+    }
+    .profile-panel .portrait {
+        height: clamp(16rem, 36vh, 23rem);
+        aspect-ratio: auto;
+        object-fit: cover;
+    }
+    .field-hero, .field-hero-grid { min-height: 0; }
+    .field-hero-grid {
+        grid-template-rows: auto auto;
+        padding-block: clamp(3rem, 6vh, 5rem) 2rem;
+        gap: clamp(2rem, 4vw, 3.5rem);
+    }
+    .field-photo-card { width: min(100%, 21rem); }
+    .field-photo-card img {
+        height: clamp(18rem, 43vh, 26rem);
+        aspect-ratio: auto;
+    }
+}
+@media (min-width: 701px) {
+    .page-hero { padding-block: clamp(3rem, 4.7vw, 4.75rem); }
+    .page-hero h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); }
+    .section-heading-row h2 { font-size: clamp(2rem, 3.6vw, 3.55rem); }
+}
+.feature-row { grid-template-columns: 12rem minmax(0, 1fr) 2rem; }
+.project-dossier { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 700px) {
+    .feature-row { grid-template-columns: minmax(0, 1fr) 1.5rem; }
+    .feature-meta, .feature-main { grid-column: 1; }
+    .feature-arrow { grid-column: 2; }
+}
+body[data-page="read"] { min-height: 100svh; display: flex; flex-direction: column; }
+body[data-page="read"] > main { flex: 1; }

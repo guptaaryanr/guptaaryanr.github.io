@@ -90,7 +90,7 @@
         },
         wavesleuth: {
             eyebrow: 'Featured work / inverse problems',
-            title: 'WaveSleuth 2.0',
+            title: 'WaveSleuth 2.0.0',
             body: [
                 'Version 2.0 adds a C++20 PDE solver, discrete adjoints, CUDA, OpenMP and MPI, continuous-field inversion and repeat-survey monitoring; Devito remains an independent reference. These are synthetic benchmarks, not field-scale validation.'
             ],
@@ -137,15 +137,15 @@
             href: 'research.html?mode=read#anemos-title'
         },
         'mixture-moments': {
-            eyebrow: 'Computational thermodynamics / submitted manuscript',
+            eyebrow: 'Computational thermodynamics / arXiv submission',
             title: 'Beyond the Averaged Potential',
-            body: ['This investigation evaluates reusable reference-ensemble moments for mixture correlation free energies against simulation-derived thermodynamic references. Manuscript submitted; public posting pending.'],
+            body: ['This investigation evaluates reusable reference-ensemble moments for mixture correlation free energies against simulation-derived thermodynamic references. Submitted to arXiv; public posting pending.'],
             href: 'research.html?mode=read#mixture-moments-title'
         },
         herath: {
-            eyebrow: 'Computer vision and physics / unpublished synthetic prototype',
+            eyebrow: 'Computer vision and physics / completed synthetic research demonstrator',
             title: 'Herath',
-            body: ['An offline synthetic-data research demonstrator integrating image-based detection, calibrated multi-view reconstruction, physics forecasting, uncertainty and abstention. No live officiating or real-cricket accuracy claim.'],
+            body: ['An offline synthetic-data research demonstrator integrating image-based detection, calibrated multi-view reconstruction, physics forecasting, uncertainty and abstention. Validated on synthetic data; empirical cricket validation pending.'],
             href: 'research.html?mode=read#herath-title'
         },
         archive: {
