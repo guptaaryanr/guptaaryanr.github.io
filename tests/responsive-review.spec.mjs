@@ -43,6 +43,18 @@ for (const format of formats) {
           }));
           expect(dims.scroll).toBeLessThanOrEqual(dims.client + 2);
         };
+        const checkMenu = async selector => {
+          const nav = page.locator(selector);
+          await expect(nav).toBeVisible();
+          const box = await nav.boundingBox();
+          expect(box.x).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+          expect(box.y + box.height).toBeLessThanOrEqual(height + 1);
+          await nav.getByRole('link').last().scrollIntoViewIfNeeded();
+          const last = await nav.getByRole('link').last().boundingBox();
+          expect(last.y + last.height).toBeLessThanOrEqual(height + 1);
+          expect(last.height).toBeGreaterThanOrEqual(44);
+        };
         await page.goto('/index.html?mode=read');
         if (theme === 'dark') await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
@@ -54,6 +66,7 @@ for (const format of formats) {
         if (width <= 860) {
           await page.locator('.nav-toggle').click();
           await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true');
+          await checkMenu('.site-nav.read-nav');
           await shot('04-menu');
           await page.keyboard.press('Escape');
           await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false');
@@ -77,6 +90,21 @@ for (const format of formats) {
         await open('/index.html?mode=explore');
         await shot('09-explore-landing');
         await shot('10-explore-hero', page.locator('.field-hero'));
+        if (width <= 1000) {
+          const portrait = await page.locator('.field-photo-card img').boundingBox();
+          expect(portrait.height).toBeLessThanOrEqual(portrait.width * 1.4);
+          if (width > 700) {
+            const copy = await page.locator('.field-intro').boundingBox();
+            expect(copy.x + copy.width).toBeLessThanOrEqual(portrait.x + 2);
+          }
+        }
+        if (width <= 860) {
+          await page.locator('.nav-toggle').click();
+          await checkMenu('.site-nav.explore-nav');
+          await shot('10a-explore-menu');
+          await page.keyboard.press('Escape');
+          await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false');
+        }
         await page.locator('.explore-jump a[href="#station-thermo"]').click();
         await page.locator('#station-thermo input[type=range]').press('ArrowRight');
         await shot('11-thermo', page.locator('#station-thermo'));
@@ -91,6 +119,8 @@ for (const format of formats) {
         await expect(dialog).toBeVisible();
         await shot('13-dialog');
         expect(await dialog.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        const close = await dialog.getByRole('button', {name: 'Keep exploring'}).boundingBox();
+        expect(close.y + close.height).toBeLessThanOrEqual(height + 1);
         await page.getByRole('button', {name:'Keep exploring'}).click();
         await expect(dialog).toBeHidden();
         await shot('14-field-notes', page.locator('#unpublished-trail'));

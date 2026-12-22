@@ -436,3 +436,35 @@ body.catalog-page .project-evidence { border-radius: .85rem; }
         .portfolio-profile-links a { padding-inline: .35rem; font-size: .73rem; }
     }
 }
+
+/* Keep the journal layout balanced on intermediate and narrow screens. */
+@media screen {
+    .home-more > summary, .catalog-detail > summary { transition: none; }
+    @media (min-width: 760px) and (max-width: 900px) {
+        .portfolio-feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .portfolio-feature:last-child { grid-column: auto; }
+        #read-content .portfolio-feature { padding: 1rem; }
+    }
+    @media (min-width: 701px) and (max-width: 900px) {
+        body[data-page="read"] .page-hero { grid-template-columns: 1fr; gap: .85rem; align-items: start; }
+        body[data-page="read"] .page-hero-copy { max-width: 65ch; }
+    }
+    @media (min-width: 701px) and (max-width: 900px) and (max-height: 500px) {
+        #read-content .portfolio-hero { margin-top: .75rem; padding: 1.15rem; gap: 1.15rem; }
+        #read-content .portfolio-hero h1 { font-size: clamp(2.65rem, 5.5vw, 3.5rem); }
+        #read-content .portfolio-hero .hero-deck { margin-top: .6rem; }
+        #read-content .hero-actions { margin-top: .9rem; }
+        #read-content .portfolio-now { margin-top: 1rem; padding-top: .85rem; }
+        body[data-page="read"] .page-hero { padding-block: 1.5rem; }
+    }
+    @media (max-width: 380px) {
+        .portfolio-portrait { grid-template-columns: 4.9rem minmax(0, 1fr); }
+        #read-content .portfolio-portrait .portfolio-profile-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            justify-content: center;
+        }
+        .portfolio-profile-links a { justify-content: center; padding-inline: .2rem; }
+        .portfolio-profile-links a:last-child { grid-column: 1 / -1; justify-self: center; padding-inline: .7rem; }
+    }
+}
