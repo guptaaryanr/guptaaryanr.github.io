@@ -151,3 +151,119 @@ body[data-page="read"] .cv-panel h1 { font-size: clamp(2.6rem, 5vw, 4.65rem); }
     }
     body[data-page="read"] .project-head h3 { font-size: 1.65rem; }
 }
+
+/* A reading catalogue: a quiet overview, with evidence one disclosure away. */
+.catalog-page [hidden] { display: none !important; }
+body.catalog-page .page-hero { padding-bottom: 2rem; }
+body.catalog-page .page-hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.75rem); }
+body.catalog-page .page-layout { align-items: start; padding-top: 1.6rem; }
+body.catalog-page .section-rail { border: 0; padding: 0; display: block; }
+body.catalog-page .section-rail .section-number { display: block; color: var(--muted); font-size: .73rem; margin-bottom: .75rem; }
+body.catalog-page .section-rail li { border: 0; white-space: normal; }
+body.catalog-page .section-rail a { padding: .65rem .8rem; border-radius: .5rem; color: var(--ink-soft); text-decoration: none; }
+body.catalog-page .section-rail a:hover, body.catalog-page .section-rail a:focus-visible { color: var(--accent); background: var(--paper); }
+.catalog-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: .75rem 1rem; border: 1px solid var(--line); border-radius: .9rem; padding: 1rem; background: var(--paper); margin: 0 0 2rem; }
+.catalog-search label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .4rem; }
+.catalog-search input { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--bg); color: var(--ink); font: inherit; padding: .55rem .75rem; }
+.catalog-search input::placeholder { color: var(--muted); }
+.catalog-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.catalog-actions button { min-height: 44px; padding: .5rem .75rem; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; border: 1px solid var(--line-strong); border-radius: .5rem; color: var(--ink); background: var(--paper); }
+.catalog-actions button:hover { color: var(--accent); border-color: var(--accent); }
+.catalog-result { font-size: .78rem; color: var(--muted); grid-column: 1/-1; }
+.catalog-empty { padding: 2rem 0; color: var(--ink-soft); }
+body.catalog-page .content-section { padding-bottom: 2rem; }
+body.catalog-page .content-section + .content-section { padding-top: 2.3rem; }
+body.catalog-page .section-heading-row { margin-bottom: 1rem; }
+body.catalog-page .section-heading-row h2 { font-size: clamp(1.65rem, 2.6vw, 2.35rem); }
+body.catalog-page .catalog-card { display: block; position: relative; min-width: 0; border: 1px solid var(--line); border-radius: .85rem; padding: 1.2rem 1.35rem .45rem; margin: 0 0 .7rem; background: var(--paper); }
+body.catalog-page .catalog-card:has(> .catalog-detail[open]) { border-color: var(--line-strong); }
+body.catalog-page .catalog-card h3, body.catalog-page .catalog-card h4 { font-family: inherit; font-size: clamp(1.1rem, 1.65vw, 1.38rem); font-weight: 700; letter-spacing: -.024em; line-height: 1.33; max-width: none; overflow-wrap: break-word; }
+body.catalog-page .project-head { grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .6rem; }
+body.catalog-page .project-head .eyebrow, body.catalog-page .archive-type { font-size: .69rem; letter-spacing: .045em; line-height: 1.5; margin-bottom: .35rem; }
+body.catalog-page .project-abstract { font-size: .94rem; line-height: 1.55; max-width: 70ch; margin-top: .65rem; }
+.catalog-card-top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .6rem 1.25rem; align-items: start; }
+.catalog-card-top :is(.archive-year,.timeline-date,.eyebrow) { text-align: right; font-size: .76rem; max-width: 11rem; color: var(--muted); line-height: 1.45; margin: .12rem 0 0; }
+body.catalog-page .catalog-takeaway { color: var(--ink-soft); font-size: .91rem; line-height: 1.57; margin: .65rem 0 .8rem; max-width: 76ch; }
+body.catalog-page .project-dossier .catalog-takeaway { color: var(--ink-soft); border-left: 2px solid var(--line-strong); padding-left: .75rem; font-size: .87rem; }
+body.catalog-page .archive-summary { font-size: .92rem; line-height: 1.65; }
+.catalog-detail { border-top: 1px solid var(--line); }
+.catalog-detail > summary, .home-more > summary { display: flex; gap: 1rem; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; font-weight: 680; color: var(--accent); font-size: .84rem; }
+.catalog-detail > summary::-webkit-details-marker, .home-more > summary::-webkit-details-marker { display: none; }
+.catalog-detail > summary::after, .home-more > summary::after { content: "+"; font-size: 1.35rem; line-height: 1; font-weight: 400; }
+.catalog-detail[open] > summary::after, .home-more[open] > summary::after { content: "−"; }
+.catalog-detail > summary:hover, .home-more > summary:hover { color: var(--ink); }
+.catalog-detail-body { padding: .4rem 0 1rem; min-width: 0; overflow-wrap: break-word; color: var(--ink-soft); }
+.catalog-detail-body > :first-child { margin-top: 0 !important; }
+.catalog-detail-body ul { padding-left: 1.25rem; font-size: .94rem; line-height: 1.65; }
+.catalog-detail-body li + li { margin-top: .65rem; }
+body.catalog-page .project-facts { gap: 1.1rem; }
+body.catalog-page .project-links { gap: .35rem 1rem; }
+body.catalog-page .project-links a { min-height: 36px; }
+body.catalog-page .timeline::before { display: none; }
+body.catalog-page .timeline-role { padding: 0; }
+body.catalog-page .timeline-company { margin-top: .3rem; font-size: .83rem; }
+body.catalog-page .record-grid { display: block; border: 0; }
+body.catalog-page .record-item p { margin-top: .65rem; }
+body.catalog-page .record-item .catalog-card-top .eyebrow { margin-top: .15rem; text-transform: none; letter-spacing: 0; font-family: inherit; font-weight: 600; }
+body.catalog-page .education-row { padding-bottom: 1.2rem; }
+body.catalog-page .education-row p { margin-top: .55rem; }
+body.catalog-page .education-row h3 { margin-top: .25rem; }
+body.catalog-page .credentials-list { border: 0; }
+body.catalog-page .credentials-list .catalog-card { display: grid; grid-template-columns: minmax(4.5rem,7rem) minmax(0,1fr); padding: .85rem 1.1rem; gap: .65rem 1rem; font-size: .87rem; }
+
+/* Read home: identity, selected work, and a compact path to depth. */
+#read-content .portfolio-hero { padding-block: clamp(2.75rem, 5vw, 4.5rem); gap: clamp(1.5rem, 7vw, 6rem); }
+#read-content .portfolio-hero h1 { font-size: clamp(3.1rem, 6.5vw, 5.6rem); line-height: 1; max-width: 100%; }
+#read-content .hero-role { font-family: inherit; font-size: clamp(1.3rem, 2.4vw, 2rem); color: var(--warm); line-height: 1.28; font-weight: 650; letter-spacing: -.03em; margin-top: .6rem; }
+#read-content .portfolio-hero .hero-deck { margin-top: .9rem; font-size: 1.06rem; line-height: 1.6; }
+#read-content .hero-actions { margin-top: 1.35rem; gap: .6rem; }
+.portfolio-portrait .portrait { border-radius: .85rem; }
+.portfolio-profile-links { justify-content: center; }
+.portfolio-now { gap: 1.25rem; margin-top: 1.4rem; padding-top: 1.2rem; }
+#read-content .portfolio-feature { border-radius: .85rem; padding: 1.35rem; gap: .8rem; border-top: 2px solid var(--warm); }
+#read-content .portfolio-feature h3 { font-size: clamp(1.3rem, 1.9vw, 1.65rem); }
+#read-content .portfolio-feature .eyebrow { text-transform: none; letter-spacing: 0; font-size: .78rem; }
+#read-content .home-section { padding-block: 2.5rem; }
+#read-content .home-section h2 { font-size: clamp(1.75rem, 2.7vw, 2.35rem); }
+.home-more { margin-top: .9rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--paper); padding: .25rem 1rem; }
+.home-more > summary { font-size: .93rem; }
+.home-more .portfolio-secondary { margin: .5rem 0 1rem; }
+.home-more .portfolio-secondary article { padding-top: .75rem; }
+#read-content .portfolio-background { align-items: start; }
+#read-content .portfolio-focus { margin-top: 0; }
+#read-content .portfolio-focus dl { padding-bottom: .6rem; }
+#read-content .portfolio-status { margin-bottom: 1.5rem; }
+.explore-jump { padding-block: 1.1rem; display: flex; align-items: center; gap: .7rem 1.25rem; flex-wrap: wrap; }
+.explore-jump > span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.explore-jump > div { display: flex; flex-wrap: wrap; gap: .45rem; }
+.explore-jump a { min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line-strong); background: var(--paper); text-decoration: none; padding: .5rem .8rem; border-radius: .55rem; color: var(--ink); font-size: .82rem; font-weight: 650; }
+.explore-jump a:hover { color: var(--accent); border-color: var(--accent); }
+@media (min-width: 1021px) {
+    #explore-content .field-hero, #explore-content .field-hero-grid { min-height: min(42rem, 76svh); }
+    #explore-content .field-hero-grid { padding-block: 3.5rem 1.6rem; gap: 2rem 4rem; }
+    #explore-content .trail-stage { min-height: clamp(28rem, 61vh, 41rem); }
+    #explore-content .stage-quiet { min-height: clamp(22rem, 45vh, 30rem); }
+}
+@media (max-width: 900px) {
+    body.catalog-page .section-rail ul { gap: .4rem; }
+    body.catalog-page .section-rail a { border: 1px solid var(--line); min-height: 44px; display: flex; align-items: center; background: var(--paper); }
+    body.catalog-page .section-rail li:last-child { border: 0; }
+}
+@media (max-width: 700px) {
+    .catalog-tools { grid-template-columns: 1fr; padding: .8rem; }
+    body.catalog-page .catalog-card { padding: 1rem .9rem .35rem; }
+    body.catalog-page .education-row { padding-bottom: 1rem; }
+    body.catalog-page .catalog-card-top, body.catalog-page .project-head { grid-template-columns: 1fr; gap: .25rem; }
+    .catalog-card-top :is(.archive-year,.timeline-date,.eyebrow) { text-align: left; max-width: none; }
+    body.catalog-page .credentials-list .catalog-card { grid-template-columns: 1fr; gap: .3rem; }
+    #read-content .portfolio-hero { padding-block: 2rem; gap: 1.25rem; }
+    #read-content .portfolio-hero h1 { font-size: clamp(2.8rem, 12vw, 4.2rem); }
+    #read-content .portfolio-portrait .portfolio-profile-links { justify-content: flex-start; }
+    #read-content .home-section { padding-block: 1.85rem; }
+    #read-content .portfolio-feature { padding: 1.1rem; }
+    #explore-content .trail-stage { padding-block: 3.75rem 3rem; }
+    #explore-content .trail-pin { top: 3.65rem; }
+}
+.catalog-primary { margin: -.15rem 0 .6rem; }
+.catalog-primary a { display: inline-block; color: var(--accent); font-size: .84rem; font-weight: 700; padding: .3rem 0; text-underline-offset: .18em; }
+.catalog-primary a:hover { color: var(--ink); }

@@ -154,6 +154,7 @@ test('Explore field notes link to the precise experience or project', async ({ p
         hypernetwork: 'research.html?mode=read#hypernetwork-title',
     };
     for (const [key, href] of Object.entries(destinations)) {
+        if (key === 'hypernetwork') await page.locator('#unpublished-trail > summary').click();
         const link = page.locator(`[data-explore-key="${key}"]`);
         await expect(link).toHaveAttribute('href', href);
         await link.click();
@@ -167,6 +168,7 @@ test('Explore field notes link to the precise experience or project', async ({ p
 test('public portfolio reflects the December 2026 CV and evidence status', async ({ page }) => {
     await page.goto('/research.html?mode=read');
     await expect(page.locator('#wavesleuth-title')).toHaveText('WaveSleuth 2.0.0');
+    await page.locator('#wavesleuth-title').locator('xpath=ancestor::article').locator('.catalog-detail > summary').click();
     await expect(page.getByRole('link', { name: 'v2.0.0 release ↗' })).toBeVisible();
     await expect(page.locator('#anemos-title')).toBeVisible();
     await expect(page.locator('#herath-title')).toBeVisible();
@@ -195,13 +197,67 @@ test('all selected-work evidence remains accessible without crowding the overvie
     await page.goto('/research.html');
     const evidence = page.locator('.project-dossier .project-evidence').first();
     await expect(evidence).not.toHaveAttribute('open', '');
+    await page.locator('.project-dossier > .catalog-detail > summary').first().click();
     await evidence.locator('summary').click();
     await expect(evidence).toHaveAttribute('open', '');
-    await expect(page.locator('#unpublished-research .archive-row')).toHaveCount(6);
+    await expect(page.locator('#unpublished-research .archive-row')).toHaveCount(4);
+    await expect(page.locator('#archived-research .archive-row')).toHaveCount(2);
     await expect(page.locator('#engineering-projects #herath-title')).toBeVisible();
-    await expect(page.locator('#unpublished-research #ocean-identifiability-title')).toBeVisible();
+    await expect(page.locator('#archived-research #ocean-identifiability-title')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Archived research' })).toBeVisible();
     const measurement = page.locator('#measurement-compiler-title').locator('xpath=ancestor::article');
     await expect(measurement).toContainText('Archived research prototype');
     await expect(measurement).toContainText('General-purpose and physical-device validation not established.');
+});
+
+test('catalogue supports searching full records, expansion and direct evidence links', async ({ page }) => {
+    await page.goto('/research.html');
+    await expect(page.locator('.catalog-card')).toHaveCount(20);
+    await expect(page.locator('.catalog-detail[open]')).toHaveCount(0);
+    const search = page.getByRole('searchbox');
+    await search.fill('FitzHugh');
+    await expect(page.locator('.catalog-result')).toHaveText('1 of 20 projects');
+    await expect(page.locator('#traj-title')).toBeVisible();
+    await page.getByRole('button', { name: 'Expand all' }).click();
+    await expect(page.locator('.catalog-detail[open]')).toHaveCount(1);
+    await expect(page.locator('.project-facts').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Collapse all' }).click();
+    await expect(page.locator('.catalog-detail[open]')).toHaveCount(0);
+    await search.fill('impossible search term xyz');
+    await expect(page.locator('.catalog-empty')).toBeVisible();
+    await search.fill('');
+    await expect(page.locator('.catalog-result')).toHaveText('20 projects');
+    await page.goto('/research.html#measurement-compiler-title');
+    await expect(page.locator('#measurement-compiler-title').locator('xpath=ancestor::article').locator('.catalog-detail')).toHaveAttribute('open', '');
+});
+
+test('experience cards are keyboard-accessible and searchable', async ({ page }) => {
+    await page.goto('/work.html');
+    await expect(page.locator('.catalog-detail')).toHaveCount(11);
+    await expect(page.locator('.catalog-detail[open]')).toHaveCount(0);
+    const summary = page.locator('#pathstrider .catalog-detail > summary');
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#pathstrider .catalog-detail')).toHaveAttribute('open', '');
+    await page.getByRole('searchbox').fill('thermowell');
+    await expect(page.locator('.catalog-result')).toHaveText('1 of 18 records');
+    await expect(page.getByRole('heading', { name: 'Specialist Engineer I · Instrumentation & Controls' })).toBeVisible();
+});
+
+test('native project disclosures work without JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/research.html');
+    await expect(page.locator('.catalog-tools')).toBeHidden();
+    await page.locator('.catalog-detail > summary').first().click();
+    await expect(page.locator('.project-facts').first()).toBeVisible();
+    await context.close();
+});
+
+test('Explore shortcuts open field notes on demand', async ({ page }) => {
+    await page.goto('/index.html?mode=explore');
+    await expect(page.locator('#unpublished-trail')).not.toHaveAttribute('open', '');
+    await page.locator('.explore-jump a[href="#unpublished-trail"]').click();
+    await expect(page.locator('#unpublished-trail')).toHaveAttribute('open', '');
+    await expect(page.locator('[data-explore-key="hypernetwork"]')).toBeVisible();
 });

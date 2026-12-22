@@ -193,6 +193,7 @@ for (const width of [320, 390, 600, 820, 1020, 1021, 1440]) {
       expect(problem.h1, `${location}: missing heading`).toBe(true);
       expect(problem.scroll, `${location}: horizontal overflow`).toBeLessThanOrEqual(problem.width + 2);
       if (location === '/research.html') {
+        await page.getByRole('button', { name: 'Expand all' }).click();
         const strips = page.locator('.metric-strip');
         const count = await strips.count();
         expect(count).toBeGreaterThan(0);

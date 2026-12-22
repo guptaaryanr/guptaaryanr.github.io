@@ -91,6 +91,15 @@
 
     if (document.body.dataset.page !== 'home') return;
 
+    const revealTrailNotes = () => {
+        if (window.location.hash === '#unpublished-trail') {
+            const notes = document.getElementById('unpublished-trail');
+            if (notes) notes.open = true;
+        }
+    };
+    revealTrailNotes();
+    window.addEventListener('hashchange', revealTrailNotes);
+
     const explore = document.querySelectorAll('.explore-layer');
     const read = document.querySelectorAll('.read-layer');
     const exploreNav = document.querySelector('.explore-nav');
