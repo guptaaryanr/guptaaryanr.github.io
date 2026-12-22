@@ -200,5 +200,8 @@ test('all selected-work evidence remains accessible without crowding the overvie
     await expect(page.locator('#unpublished-research .archive-row')).toHaveCount(6);
     await expect(page.locator('#engineering-projects #herath-title')).toBeVisible();
     await expect(page.locator('#unpublished-research #ocean-identifiability-title')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Archived & scope under review' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Archived research' })).toBeVisible();
+    const measurement = page.locator('#measurement-compiler-title').locator('xpath=ancestor::article');
+    await expect(measurement).toContainText('Archived research prototype');
+    await expect(measurement).toContainText('General-purpose and physical-device validation not established.');
 });

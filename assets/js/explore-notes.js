@@ -125,9 +125,9 @@
             href: 'research.html?mode=read#ocean-identifiability-title'
         },
         'measurement-compiler': {
-            eyebrow: "Scientific software · Unreleased prototype, scope under review",
+            eyebrow: "Scientific software · Archived research prototype",
             title: "Measurement Compiler",
-            body: ["I built a research system for evaluating physical measurement procedures, with a local application prototype and structured evaluation workflows. It is not a released product or a general-purpose validated measurement instrument."],
+            body: ["I developed a scientific planning and execution framework for physical measurement, incorporating dimensional constraints, uncertainty, provenance, evidence admissibility and automated repair. Bounded synthetic workflows were demonstrated through a Python SDK and local application prototype. General-purpose and physical-device validation were not established; the prototype is unreleased."],
             href: 'research.html?mode=read#measurement-compiler-title'
         },
         anemos: {
