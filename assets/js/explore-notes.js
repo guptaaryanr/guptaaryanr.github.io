@@ -44,7 +44,7 @@
             eyebrow: 'Ann Arbor / embedded systems',
             title: 'Embedded systems',
             body: [
-                'An STM32 longboard remote and a two-robot follower system using Nucleo boards, vision, ultrasonic sensing and PID control.'
+                'An STM32 longboard remote and a two-robot follower system using Nucleo boards, vision, ultrasonic sensing and threshold-based motor control.'
             ],
             href: 'research.html?mode=read#engineering-projects'
         },
@@ -68,7 +68,7 @@
             eyebrow: 'Houston / 2023 to 2026',
             title: 'Technip Energies',
             body: [
-                'My work included linking molecular simulations to diffusion and CFD models, instrumentation and controls, and co-leading an AI initiative across four operating centres and eight engineering functions.'
+                'I led the molecular simulation workstream and collaborated with diffusion, heat-transfer and CFD specialists, worked in instrumentation and controls, and co-led an AI initiative across four operating centres and eight engineering functions.'
             ],
             href: 'work.html?mode=read#technip'
         },
@@ -76,7 +76,7 @@
             eyebrow: 'Featured work / scientific ML',
             title: 'ThermoBench-Consist',
             body: [
-                'The motivating GNN/VLE study involved a mixture. This benchmark instead checks pure-fluid equations of state on CO₂ and N₂ grids, with guardrails near critical and spinodal regions.'
+                'This benchmark checks physical consistency of learned pure-fluid equations of state on CO₂ and N₂ grids, with guardrails near critical and spinodal regions.'
             ],
             href: 'research.html?mode=read#tb-title'
         },
@@ -90,9 +90,9 @@
         },
         wavesleuth: {
             eyebrow: 'Featured work / inverse problems',
-            title: 'WaveSleuth-Devito',
+            title: 'WaveSleuth 2.0',
             body: [
-                'The v1.0.0 release includes acquisition geometries, constrained inversion baselines, blind challenges, active sensing and reproducible scoring. It is a constant-density acoustic testbed, not a field-scale imaging system.'
+                'Version 2.0 adds a C++20 PDE solver, discrete adjoints, CUDA, OpenMP and MPI, continuous-field inversion and repeat-survey monitoring; Devito remains an independent reference. These are synthetic benchmarks, not field-scale validation.'
             ],
             href: 'research.html?mode=read#wavesleuth-title'
         },
@@ -129,6 +129,24 @@
             title: "Measurement Compiler",
             body: ["I built a research system for evaluating physical measurement procedures, with a local application prototype and structured evaluation workflows. It is not a released product or a general-purpose validated measurement instrument."],
             href: 'research.html?mode=read#measurement-compiler-title'
+        },
+        anemos: {
+            eyebrow: 'Mechanical engineering / released CAD',
+            title: 'ANEMOS 1.0',
+            body: ['A wind-powered mechanical directional memory. The redesigned FreeCAD assembly has 57 modelled parts, editable CAD and engineering drawings. Physical testing and calibration are pending.'],
+            href: 'research.html?mode=read#anemos-title'
+        },
+        'mixture-moments': {
+            eyebrow: 'Computational thermodynamics / submitted manuscript',
+            title: 'Beyond the Averaged Potential',
+            body: ['This investigation evaluates reusable reference-ensemble moments for mixture correlation free energies against simulation-derived thermodynamic references. Manuscript submitted; public posting pending.'],
+            href: 'research.html?mode=read#mixture-moments-title'
+        },
+        herath: {
+            eyebrow: 'Computer vision and physics / unpublished synthetic prototype',
+            title: 'Herath',
+            body: ['An offline synthetic-data research demonstrator integrating image-based detection, calibrated multi-view reconstruction, physics forecasting, uncertainty and abstention. No live officiating or real-cricket accuracy claim.'],
+            href: 'research.html?mode=read#herath-title'
         },
         archive: {
             eyebrow: 'Off trail / archive',

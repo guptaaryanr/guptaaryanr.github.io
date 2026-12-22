@@ -162,3 +162,20 @@ test('Explore field notes link to the precise experience or project', async ({ p
         await expect(page.locator('#explore-note-dialog')).toBeHidden();
     }
 });
+
+
+test('public portfolio reflects the December 2026 CV and evidence status', async ({ page }) => {
+    await page.goto('/research.html?mode=read');
+    await expect(page.locator('#wavesleuth-title')).toHaveText('WaveSleuth 2.0.0');
+    await expect(page.getByRole('link', { name: 'v2.0.0 release ↗' })).toBeVisible();
+    await expect(page.locator('#anemos-title')).toBeVisible();
+    await expect(page.locator('#herath-title')).toBeVisible();
+    await expect(page.locator('#stellar-stream-title')).toBeVisible();
+    await expect(page.locator('#rotating-equipment-title')).toBeVisible();
+    await expect(page.locator('#mixture-moments-title')).toBeVisible();
+    await expect(page.locator('a[href*="gnn-vle-limits"], a[href*="2509.10565"]')).toHaveCount(0);
+    await page.goto('/work.html?mode=read');
+    await expect(page.getByText('Certified SOLIDWORKS Professional (CSWP)')).toBeVisible();
+    await expect(page.getByText('Certified SOLIDWORKS Associate (CSWA-S)')).toBeVisible();
+    await expect(page.locator('#pathstrider')).toContainText('Jul 2026 to present');
+});
