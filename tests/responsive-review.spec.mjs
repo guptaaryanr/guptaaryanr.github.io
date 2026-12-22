@@ -96,6 +96,8 @@ for (const format of formats) {
           if (width > 700) {
             const copy = await page.locator('.field-intro').boundingBox();
             expect(copy.x + copy.width).toBeLessThanOrEqual(portrait.x + 2);
+            const compass = await page.locator('.field-compass').boundingBox();
+            if (compass) expect(compass.y).toBeGreaterThanOrEqual(portrait.y + portrait.height - 1);
           }
         }
         if (width <= 860) {

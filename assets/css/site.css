@@ -2492,3 +2492,27 @@ button,
         }
     }
 }
+
+/* Finish the smaller trailheads: leave the compass its own space, and
+   keep the puzzle board centred with an even, compact rhythm. */
+@media screen {
+    @media (max-width: 700px) {
+        #explore-content .field-intro h1 {
+            max-width: none;
+            font-size: clamp(3.65rem, 17vw, 6.25rem);
+            line-height: .95;
+        }
+    }
+    @media (min-width: 701px) and (max-width: 1000px) and (min-height: 501px) {
+        #explore-content .field-compass {
+            position: static;
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: end;
+            align-self: center;
+        }
+        #explore-content .trailhead-route { grid-column: 1; grid-row: 2; }
+    }
+    #explore-content .puzzle-grid { width: fit-content; max-width: 100%; margin: .5rem auto; gap: .65rem; }
+    #explore-content .puzzle-grid .puzzle-light { margin: 0; }
+}
