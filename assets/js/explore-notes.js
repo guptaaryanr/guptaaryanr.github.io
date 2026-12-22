@@ -119,13 +119,13 @@
             href: 'research.html?mode=read#co2-selectivity-title'
         },
         'ocean-identifiability': {
-            eyebrow: "Geophysical fluid dynamics · Observational validation on hold",
+            eyebrow: "Geophysical fluid dynamics · Archived investigation",
             title: "Hidden-State Identifiability in Two-Layer Ocean Dynamics",
             body: ["I used controlled two-layer quasi-geostrophic simulations to investigate hidden-state nonuniqueness and perturbation-energy constraints. The observational feasibility assessment did not establish the independent measurements needed for validation."],
             href: 'research.html?mode=read#ocean-identifiability-title'
         },
         'measurement-compiler': {
-            eyebrow: "Scientific software · Unreleased prototype, on hold",
+            eyebrow: "Scientific software · Unreleased prototype, scope under review",
             title: "Measurement Compiler",
             body: ["I built a research system for evaluating physical measurement procedures, with a local application prototype and structured evaluation workflows. It is not a released product or a general-purpose validated measurement instrument."],
             href: 'research.html?mode=read#measurement-compiler-title'

@@ -197,6 +197,8 @@ test('all selected-work evidence remains accessible without crowding the overvie
     await expect(evidence).not.toHaveAttribute('open', '');
     await evidence.locator('summary').click();
     await expect(evidence).toHaveAttribute('open', '');
-    await expect(page.locator('#unpublished-research .archive-row')).toHaveCount(7);
-    await expect(page.getByRole('heading', { name: 'Completed or paused work' })).toBeVisible();
+    await expect(page.locator('#unpublished-research .archive-row')).toHaveCount(6);
+    await expect(page.locator('#engineering-projects #herath-title')).toBeVisible();
+    await expect(page.locator('#unpublished-research #ocean-identifiability-title')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Archived & scope under review' })).toBeVisible();
 });
