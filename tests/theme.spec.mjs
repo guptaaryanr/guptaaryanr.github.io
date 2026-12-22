@@ -46,3 +46,34 @@ for (const width of [320, 390, 820, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 2);
   });
 }
+
+test('Explore has a blue day sky, a genuinely dark starfield and forest margins', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/index.html?mode=explore');
+  const terrain = page.locator('#terrain-canvas');
+  const inspect = canvas => {
+    const w = canvas.width, h = canvas.height;
+    const { data } = canvas.getContext('2d').getImageData(0, 0, w, Math.floor(h * .25));
+    let r = 0, g = 0, b = 0, bright = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      r += data[i]; g += data[i + 1]; b += data[i + 2];
+      if (data[i] > 155 && data[i + 1] > 165 && data[i + 2] > 180) bright++;
+    }
+    const n = data.length / 4;
+    return { r: r / n, g: g / n, b: b / n, bright };
+  };
+  const day = await terrain.evaluate(inspect);
+  expect(day.b).toBeGreaterThan(day.r + 10);
+  expect(day.b).toBeGreaterThan(180);
+  const edge = () => page.locator('.trail-world').evaluate(el => getComputedStyle(el).backgroundImage);
+  const dayEdge = await edge();
+  expect(dayEdge).toContain('data:image/png');
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  const night = await terrain.evaluate(inspect);
+  expect(night.r).toBeLessThan(35);
+  expect(night.b).toBeLessThan(80);
+  expect(night.bright).toBeGreaterThan(100);
+  expect(await edge()).not.toBe(dayEdge);
+  await page.goto('/index.html?mode=read');
+  expect(await page.locator('body').evaluate(el => getComputedStyle(el).getPropertyValue('--bg').trim())).toBe('#171a1e');
+});

@@ -2,31 +2,217 @@
 (function () {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Topographic field. The cursor behaves like a very weak local force.
+    // A small, deterministic landscape. Cache the scenery; only the subtle
+    // ground contours respond to the pointer.
     const terrain = document.getElementById('terrain-canvas');
     const hero = document.getElementById('field-study');
-    let pointer = { x: 0.68, y: 0.42, active: false };
+    const trailWorld = document.querySelector('.trail-world');
+    const dark = () => document.documentElement.dataset.theme === 'dark';
+    function random(seed) {
+        return () => {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            return seed / 4294967296;
+        };
+    }
+
+    // Irregular, layered boughs rather than a repeated triangle icon.
+    function pine(ctx, x, y, height, breadth, colour, seed) {
+        const rnd = random(seed);
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+        ctx.moveTo(x, y - height);
+        for (let i = 1; i <= 9; i++) {
+            const t = i / 10;
+            const width = breadth * (.1 + t * .9) * (.75 + rnd() * .28);
+            ctx.lineTo(x + width * .43, y - height * (1 - t) - height * .023);
+            ctx.lineTo(x + width, y - height * (1 - t) + height * .035);
+            ctx.lineTo(x + width * .38, y - height * (1 - t) + height * .015);
+        }
+        ctx.lineTo(x + breadth * .17, y - height * .045);
+        ctx.lineTo(x + breadth * .12, y);
+        ctx.lineTo(x - breadth * .12, y);
+        ctx.lineTo(x - breadth * .17, y - height * .045);
+        for (let i = 9; i >= 1; i--) {
+            const t = i / 10;
+            const width = breadth * (.1 + t * .9) * (.78 + rnd() * .3);
+            ctx.lineTo(x - width * .38, y - height * (1 - t) + height * .018);
+            ctx.lineTo(x - width, y - height * (1 - t) + height * .036);
+            ctx.lineTo(x - width * .42, y - height * (1 - t) - height * .025);
+        }
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    // Repeating transparent edge scenery keeps the long trail lightweight.
+    // No giant canvas proportional to the full document height.
+    function paintTrailEdges() {
+        if (!trailWorld) return;
+        const night = dark();
+        for (const [side, seed] of [['left', 729], ['right', 1831]]) {
+            const tile = document.createElement('canvas');
+            tile.width = 184; tile.height = 1160;
+            const c = tile.getContext('2d'), rnd = random(seed);
+            if (side === 'right') { c.translate(tile.width, 0); c.scale(-1, 1); }
+            // The canopies hug the outside edge and recede before the text.
+            for (let i = 0; i < 8; i++) {
+                const y = 115 + i * 137 + rnd() * 35;
+                const height = 62 + rnd() * 78;
+                pine(c, 43 + rnd() * 38, y, height, height * .22,
+                    night ? 'rgba(64,112,114,.46)' : 'rgba(92,139,101,.43)', seed + i * 41);
+                pine(c, 8 + rnd() * 40, y + 32, height * 1.24, height * .27,
+                    night ? 'rgba(7,26,29,.92)' : 'rgba(42,102,70,.65)', seed + i * 47);
+            }
+            trailWorld.style.setProperty('--trail-' + side, 'url("' + tile.toDataURL('image/png') + '")');
+        }
+    }
+    paintTrailEdges();
+    window.addEventListener('site-theme-change', paintTrailEdges);
+
     if (terrain && hero) {
         const ctx = terrain.getContext('2d');
+        const scenery = document.createElement('canvas');
+        const sc = scenery.getContext('2d');
         let w = 0, h = 0, dpr = 1;
+        let pointer = { x: .68, y: .42, active: false };
+        let cachedTheme = null;
         const contours = [
-            { cx: .18, cy: .30, rx: .24, ry: .18, phase: .7 },
-            { cx: .82, cy: .22, rx: .28, ry: .19, phase: 1.8 },
-            { cx: .68, cy: .73, rx: .36, ry: .26, phase: 2.7 },
-            { cx: .14, cy: .78, rx: .23, ry: .20, phase: 4.1 }
+            { cx: .23, cy: .95, rx: .25, ry: .11, phase: .7 },
+            { cx: .78, cy: .94, rx: .28, ry: .12, phase: 1.8 }
         ];
-        function resizeTerrain() {
-            const rect = hero.getBoundingClientRect();
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            w = rect.width; h = rect.height;
-            terrain.width = Math.max(1, Math.floor(w * dpr));
-            terrain.height = Math.max(1, Math.floor(h * dpr));
-            terrain.style.width = w + 'px'; terrain.style.height = h + 'px';
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            drawTerrain();
+
+        function ridge(c, points, fill) {
+            c.fillStyle = fill;
+            c.beginPath();
+            c.moveTo(0, h);
+            for (const [x, y] of points) c.lineTo(x * w, y * h);
+            c.lineTo(w, h);
+            c.closePath();
+            c.fill();
         }
+
+        function cloud(c, x, y, size, alpha) {
+            c.save();
+            c.translate(x, y);
+            c.scale(size, size);
+            c.fillStyle = 'rgba(255,255,246,' + alpha + ')';
+            c.beginPath();
+            c.moveTo(-1.58, .1);
+            c.bezierCurveTo(-1.23, -.08, -1.06, -.28, -.62, -.23);
+            c.bezierCurveTo(-.42, -.56, .04, -.66, .29, -.38);
+            c.bezierCurveTo(.62, -.47, .91, -.2, 1.01, -.11);
+            c.bezierCurveTo(1.53, -.07, 1.62, .11, 1.94, .14);
+            c.bezierCurveTo(.65, .24, -.88, .21, -1.58, .1);
+            c.closePath();
+            c.fill();
+            c.restore();
+        }
+
+        function star(c, x, y, radius, alpha, tint, bright = false) {
+            c.fillStyle = 'rgba(' + tint + ',' + alpha + ')';
+            c.beginPath();
+            c.arc(x, y, radius, 0, Math.PI * 2);
+            c.fill();
+            if (bright) {
+                c.strokeStyle = 'rgba(' + tint + ',' + alpha * .54 + ')';
+                c.lineWidth = .65;
+                c.beginPath();
+                c.moveTo(x - radius * 3.4, y); c.lineTo(x + radius * 3.4, y);
+                c.moveTo(x, y - radius * 3.4); c.lineTo(x, y + radius * 3.4);
+                c.stroke();
+            }
+        }
+
+        function paintScenery() {
+            if (w < 1 || h < 1) return;
+            scenery.width = terrain.width;
+            scenery.height = terrain.height;
+            sc.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const night = dark();
+            const rnd = random(271828);
+            const sky = sc.createLinearGradient(0, 0, 0, h);
+            if (night) {
+                sky.addColorStop(0, '#050c1b');
+                sky.addColorStop(.46, '#0a1931');
+                sky.addColorStop(.8, '#142e43');
+                sky.addColorStop(1, '#1b3542');
+            } else {
+                sky.addColorStop(0, '#a8d5f0');
+                sky.addColorStop(.46, '#d1e9f4');
+                sky.addColorStop(.8, '#eff2dc');
+                sky.addColorStop(1, '#d0e2cc');
+            }
+            sc.fillStyle = sky;
+            sc.fillRect(0, 0, w, h);
+
+            if (night) {
+                // A dark-sky view, with a sparse luminous band and brighter
+                // foreground stars. Static positions, no flicker or timers.
+                const amount = Math.min(900, Math.max(230, Math.round(w * h / 1550)));
+                for (let i = 0; i < amount; i++) {
+                    const u = rnd(), v = rnd() * .77;
+                    const big = rnd() > .966;
+                    const radius = big ? 1.25 + rnd() * .55 : .38 + rnd() * .7;
+                    const alpha = big ? .92 : .49 + rnd() * .45;
+                    const tint = rnd() > .2 ? '240,247,255' : '255,229,185';
+                    star(sc, u * w, v * h, radius, alpha, tint, big);
+                }
+                // The dusty Milky Way runs obliquely through the upper sky.
+                for (let i = 0; i < Math.round(amount * .95); i++) {
+                    const u = rnd();
+                    const v = .08 + u * .34 + (rnd() + rnd() + rnd() - 1.5) * .17;
+                    if (v < 0 || v > .73) continue;
+                    star(sc, u * w, v * h, .22 + rnd() * .46, .20 + rnd() * .46, '212,229,255');
+                }
+                // Small crescent: bright enough to orient the scene, not a full-moon wash.
+                const mx = w * .867, my = h * .105, mr = Math.min(16, w * .019);
+                sc.save();
+                sc.beginPath();
+                sc.arc(mx, my, mr, 0, Math.PI * 2);
+                sc.clip();
+                sc.fillStyle = '#fff1c7';
+                sc.beginPath();
+                sc.arc(mx, my, mr, 0, Math.PI * 2);
+                sc.arc(mx + mr * .47, my - mr * .23, mr * .96, 0, Math.PI * 2, true);
+                sc.fill('evenodd');
+                sc.restore();
+            } else {
+                const scale = Math.min(62, w * .072, h * .09);
+                cloud(sc, w * .20, h * .13, scale * 1.05, .62);
+                cloud(sc, w * .53, h * .09, scale * .58, .70);
+                cloud(sc, w * .80, h * .18, scale * 1.12, .65);
+                cloud(sc, w * .92, h * .36, scale * .73, .43);
+            }
+
+            // Alpine ridgelines. The valley opens towards the centre so the
+            // introduction and portrait remain the first things you read.
+            ridge(sc, [[0,.70],[.07,.63],[.12,.69],[.20,.58],[.26,.67],[.32,.64],[.39,.76],[.49,.76],[.58,.70],[.66,.64],[.73,.68],[.80,.56],[.87,.65],[.92,.61],[1,.70]], night ? '#203b53' : '#9ab8bd');
+            ridge(sc, [[0,.77],[.08,.70],[.18,.76],[.24,.71],[.31,.76],[.40,.80],[.49,.82],[.60,.77],[.68,.73],[.75,.78],[.84,.68],[.91,.76],[1,.72]], night ? '#16343e' : '#759a8b');
+            ridge(sc, [[0,.85],[.11,.77],[.23,.85],[.36,.87],[.49,.90],[.64,.86],[.76,.83],[.88,.77],[1,.84]], night ? '#10292e' : '#7caa82');
+
+            // A distant forest, followed by larger trees framing both edges.
+            for (let i = 0; i < 75; i++) {
+                const u = (i + .4 * rnd()) / 74;
+                const y = h * (.94 - .055 * Math.cos((u - .5) * Math.PI * 2) * -1);
+                const height = h * (.026 + rnd() * .049);
+                pine(sc, u * w, y, height, height * .20, night ? '#0d242a' : '#548066', i * 37 + 41);
+            }
+            for (const direction of [1, -1]) {
+                for (let i = 0; i < 10; i++) {
+                    const x = (direction === 1 ? 0 : w) + direction * (w * (.008 + i * .018));
+                    const depth = 1 - i / 11;
+                    const height = h * (.08 + .16 * depth + rnd() * .045);
+                    const base = h * (1.01 - rnd() * .026);
+                    pine(sc, x, base, height, Math.min(height * .23, w * .065),
+                        night ? (i % 2 ? '#0b2028' : '#071921') : (i % 2 ? '#497b5c' : '#316b4d'), i * 51 + direction * 19);
+                }
+            }
+            // The path begins softly at the valley floor.
+            ridge(sc, [[0,.99],[.17,.965],[.37,.94],[.54,.955],[.76,.98],[1,.99]], night ? '#132b30' : '#acc5a3');
+            cachedTheme = night;
+        }
+
         function drawLoop(c, level) {
-            const steps = 110, scale = 1 + level * .12;
+            const steps = 100, scale = 1 + level * .14;
             ctx.beginPath();
             for (let i = 0; i <= steps; i++) {
                 const a = i / steps * Math.PI * 2;
@@ -34,8 +220,8 @@
                 let x = (c.cx + Math.cos(a) * c.rx * scale * wobble) * w;
                 let y = (c.cy + Math.sin(a) * c.ry * scale * wobble) * h;
                 if (pointer.active && !reduceMotion) {
-                    const px = pointer.x * w, py = pointer.y * h;
-                    const dx = x - px, dy = y - py, dist = Math.max(30, Math.hypot(dx, dy));
+                    const dx = x - pointer.x * w, dy = y - pointer.y * h;
+                    const dist = Math.max(30, Math.hypot(dx, dy));
                     const push = Math.max(0, 82 - dist) * .055;
                     x += dx / dist * push; y += dy / dist * push;
                 }
@@ -43,38 +229,56 @@
             }
             ctx.stroke();
         }
-        // A fixed, quiet starfield: no twinkling, timers or random changes on pointer movement.
-        let seed = 271828;
-        const sample = () => {
-            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-            return seed / 4294967296;
-        };
-        const stars = Array.from({ length: 92 }, () => ({
-            x: sample(), y: sample(), radius: .35 + .7 * sample(), opacity: .14 + .34 * sample()
-        }));
+
         function drawTerrain() {
+            if (w < 1 || h < 1) return;
+            if (cachedTheme !== dark()) paintScenery();
             ctx.clearRect(0, 0, w, h);
-            if (document.documentElement.dataset.theme === 'dark') {
-                for (const star of stars) {
-                    ctx.beginPath();
-                    ctx.fillStyle = `rgba(218,229,235,${star.opacity})`;
-                    ctx.arc(star.x * w, star.y * h, star.radius, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            ctx.lineWidth = 1;
-            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--theme-terrain').trim() || 'rgba(38,48,56,.105)';
-            contours.forEach(c => { for (let i = 0; i < 8; i++) drawLoop(c, i); });
+            ctx.drawImage(scenery, 0, 0, w, h);
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, h * .81, w, h * .19);
+            ctx.clip();
+            ctx.lineWidth = .8;
+            ctx.strokeStyle = dark() ? 'rgba(126,168,164,.15)' : 'rgba(35,88,56,.12)';
+            contours.forEach(c => { for (let i = 0; i < 6; i++) drawLoop(c, i); });
+            ctx.restore();
         }
-        hero.addEventListener('pointermove', e => {
-            const r = hero.getBoundingClientRect();
-            pointer = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, active: true };
+
+        function resizeTerrain() {
+            const rect = hero.getBoundingClientRect();
+            w = rect.width; h = rect.height;
+            if (w < 1 || h < 1) return;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            terrain.width = Math.max(1, Math.floor(w * dpr));
+            terrain.height = Math.max(1, Math.floor(h * dpr));
+            terrain.style.width = w + 'px';
+            terrain.style.height = h + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            paintScenery();
             drawTerrain();
-        });
-        hero.addEventListener('pointerleave', () => { pointer.active = false; drawTerrain(); });
+        }
+
+        let pending = false;
+        function requestDraw() {
+            if (pending) return;
+            pending = true;
+            requestAnimationFrame(() => { pending = false; drawTerrain(); });
+        }
+        if (!reduceMotion) {
+            hero.addEventListener('pointermove', e => {
+                const r = hero.getBoundingClientRect();
+                pointer = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, active: true };
+                requestDraw();
+            });
+            hero.addEventListener('pointerleave', () => { pointer.active = false; requestDraw(); });
+        }
         window.addEventListener('resize', resizeTerrain);
         window.addEventListener('site-theme-change', drawTerrain);
-        window.addEventListener('site-mode-change', event => { if (event.detail?.mode === 'explore') requestAnimationFrame(resizeTerrain); });
+        window.addEventListener('site-mode-change', event => {
+            if (event.detail?.mode === 'explore') requestAnimationFrame(resizeTerrain);
+        });
+        if ('ResizeObserver' in window) new ResizeObserver(resizeTerrain).observe(hero);
         resizeTerrain();
     }
 
@@ -193,7 +397,6 @@
     });
 
     // Draw the route as the reader moves through it and update the current waypoint.
-    const trailWorld = document.querySelector('.trail-world');
     const trailProgress = document.getElementById('trail-route-progress');
     const trailCurrent = document.getElementById('trail-current');
     const trailStages = [...document.querySelectorAll('[data-trail-stage]')];

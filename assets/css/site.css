@@ -2126,3 +2126,191 @@ button,
 #explore-content .mini-photo img { border-radius: .5rem; }
 #explore-content .field-photo-card::before,
 .field-note-sheet::before { border-radius: .18rem; }
+
+/* Explore is a landscape, not a beige/dark recolouring of the reading site.
+   Only the interactive trail receives the woodland palette. */
+@media screen {
+    body[data-site-mode="explore"] {
+        --bg: #e8efdf;
+        --paper: #f8faf2;
+        --ink: #13352f;
+        --ink-soft: #2d493f;
+        --muted: #4e665a;
+        --line: #c8d8c5;
+        --line-strong: #91a78e;
+        --accent: #185b69;
+        --accent-soft: #d9e9e8;
+        --warm: #864922;
+        --theme-color-13: rgba(237,246,231,.96);
+        --theme-color-24: rgba(248,250,240,.84);
+        --theme-color-27: #e2ecdb;
+        --theme-color-28: rgba(104,137,108,.27);
+        --theme-color-33: #fafff3;
+        --theme-color-35: #46594b;
+        --theme-color-36: #365849;
+        --theme-color-37: rgba(248,250,240,.78);
+        --theme-color-40: rgba(83,123,94,.3);
+        --theme-color-41: #eff3e6;
+        --theme-color-42: #dfead8;
+        --theme-color-43: #e9efdf;
+        --theme-color-44: rgba(73,121,88,.13);
+        --theme-color-45: rgba(73,121,88,.065);
+        --theme-color-46: rgba(73,121,88,.035);
+        --theme-color-47: rgba(73,121,88,.02);
+        --theme-color-48: rgba(132,117,64,.13);
+        --theme-color-49: rgba(122,108,70,.52);
+        --theme-color-50: rgba(247,251,239,.94);
+        --theme-color-52: #f7faef;
+        --theme-color-53: rgba(134,73,34,.10);
+        --theme-color-54: #fff9ed;
+        --theme-color-55: rgba(94,122,97,.52);
+        --theme-color-56: rgba(246,249,239,.95);
+        --theme-color-57: rgba(72,110,87,.28);
+        --theme-color-63: rgba(91,125,98,.34);
+        --theme-color-64: #f6f9ef;
+        --theme-color-65: rgba(50,86,57,.10);
+        --theme-color-70: rgba(65,107,78,.32);
+        --theme-color-73: #eff5e9;
+        --theme-color-74: #40584a;
+        --theme-color-75: rgba(60,102,75,.46);
+        --theme-color-85: #dce8d6;
+        --theme-color-93: #365249;
+        --theme-color-102: #f7faee;
+        --theme-color-103: rgba(89,129,98,.55);
+        --theme-color-104: #f1f6e9;
+        --theme-color-105: rgba(89,129,98,.55);
+        --theme-color-107: #edf4e5;
+        background: var(--bg);
+    }
+    :root[data-theme="dark"] body[data-site-mode="explore"] {
+        --bg: #0a1724;
+        --paper: #172b32;
+        --ink: #f0f4ec;
+        --ink-soft: #cfdfdb;
+        --muted: #aec6c0;
+        --line: #304b4d;
+        --line-strong: #688485;
+        --accent: #a9dae9;
+        --accent-soft: #25444d;
+        --warm: #f1bc7d;
+        --theme-color-13: rgba(9,21,32,.96);
+        --theme-color-24: rgba(24,44,52,.84);
+        --theme-color-27: #0b1c26;
+        --theme-color-28: rgba(105,146,149,.28);
+        --theme-color-33: #283c3f;
+        --theme-color-35: #d3ddd3;
+        --theme-color-36: #c4ddd6;
+        --theme-color-37: rgba(15,35,44,.90);
+        --theme-color-40: rgba(122,171,170,.35);
+        --theme-color-41: #11272d;
+        --theme-color-42: #0a1b25;
+        --theme-color-43: #10252d;
+        --theme-color-44: rgba(107,160,163,.12);
+        --theme-color-45: rgba(107,160,163,.055);
+        --theme-color-46: rgba(107,160,163,.035);
+        --theme-color-47: rgba(107,160,163,.025);
+        --theme-color-48: rgba(238,183,113,.13);
+        --theme-color-49: rgba(216,175,118,.46);
+        --theme-color-50: rgba(15,36,44,.94);
+        --theme-color-52: #193039;
+        --theme-color-53: rgba(241,188,125,.12);
+        --theme-color-54: #161c1d;
+        --theme-color-55: rgba(163,193,192,.47);
+        --theme-color-56: rgba(23,45,48,.95);
+        --theme-color-57: rgba(125,172,171,.3);
+        --theme-color-63: rgba(118,155,160,.32);
+        --theme-color-64: #172e36;
+        --theme-color-65: rgba(0,0,0,.18);
+        --theme-color-70: rgba(118,155,160,.35);
+        --theme-color-73: #182f35;
+        --theme-color-74: #c4d6d1;
+        --theme-color-75: rgba(157,193,190,.45);
+        --theme-color-85: #0b1c26;
+        --theme-color-93: #d4e4da;
+        --theme-color-102: #1a3339;
+        --theme-color-103: rgba(155,190,190,.43);
+        --theme-color-104: #183039;
+        --theme-color-105: rgba(155,190,190,.45);
+        --theme-color-107: #172e35;
+        background: var(--bg);
+    }
+
+    /* The canvas supplies the landscape, with a palette-matched fallback. */
+    body[data-site-mode="explore"] .field-hero {
+        background: linear-gradient(#a8d5f0, #d1e9f4 45%, #acc5a3);
+    }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .field-hero {
+        background: linear-gradient(#050c1b, #0a1931 50%, #132b30);
+    }
+    #explore-content .field-intro { position: relative; isolation: isolate; }
+    #explore-content .field-intro::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -1rem -1.25rem;
+        background: radial-gradient(ellipse at 37% 44%, rgba(223,241,244,.46) 0%, rgba(223,241,244,.20) 45%, transparent 78%);
+        pointer-events: none;
+    }
+    :root[data-theme="dark"] #explore-content .field-intro::before {
+        background: radial-gradient(ellipse at 37% 44%, rgba(5,12,27,.64) 0%, rgba(5,12,27,.34) 48%, transparent 80%);
+    }
+    #explore-content .field-actions :is(.trail-link, .plain-mode-link) {
+        background: var(--paper);
+        color: var(--ink);
+    }
+    #explore-content .field-shortcuts a {
+        background: var(--paper);
+        color: var(--ink-soft);
+        padding: .20rem .6rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+    }
+    #explore-content .trailhead-route {
+        width: fit-content;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: .55rem .9rem;
+    }
+    #explore-content .field-compass {
+        background: var(--theme-color-37);
+        padding: .35rem;
+        border-radius: 50%;
+    }
+    #explore-content .field-compass span { color: var(--ink-soft); }
+    #explore-content .explore-jump { position: relative; }
+
+    /* The forest edge artwork is a small repeating tile from the same
+       deterministic drawing routine as the hero. The route stays clear. */
+    body[data-site-mode="explore"] .trail-world {
+        background-image:
+            var(--trail-left, none), var(--trail-right, none),
+            linear-gradient(90deg, rgba(66,125,77,.16), transparent 17%, transparent 83%, rgba(66,125,77,.16)),
+            linear-gradient(var(--theme-color-27), var(--theme-color-41) 18%, var(--theme-color-42) 68%, var(--theme-color-43));
+        background-position: left top, right 2rem, center top, center top;
+        background-size: clamp(2.5rem, 7.4vw, 7rem) auto, clamp(2.5rem, 7.4vw, 7rem) auto, 100% 100%, 100% 100%;
+        background-repeat: repeat-y, repeat-y, no-repeat, no-repeat;
+    }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .trail-world {
+        background-image:
+            var(--trail-left, none), var(--trail-right, none),
+            linear-gradient(90deg, rgba(1,12,15,.62), transparent 16%, transparent 84%, rgba(1,12,15,.62)),
+            linear-gradient(var(--theme-color-27), var(--theme-color-41) 25%, var(--theme-color-42) 69%, var(--theme-color-43));
+    }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .instrument {
+        background: linear-gradient(145deg, #233b42, #172a31);
+    }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .field-note-sheet {
+        background: radial-gradient(ellipse at 0 0, rgba(241,188,125,.08), transparent 70%), #1c3034;
+    }
+    :root[data-theme="dark"] body[data-site-mode="explore"] .trail-route-progress {
+        filter: drop-shadow(0 0 4px rgba(241,188,125,.55));
+    }
+    #explore-content .trail-card .trail-text-link,
+    #explore-content .landmark-copy .trail-text-link { background: var(--paper); }
+    @media (max-width: 1020px) {
+        body[data-site-mode="explore"] .trail-world {
+            background-size: 2.75rem auto, 2.75rem auto, 100% 100%, 100% 100%;
+        }
+    }
+}
