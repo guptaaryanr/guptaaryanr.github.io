@@ -68,12 +68,15 @@ test('Explore has a blue day sky, a genuinely dark starfield and forest margins'
   const edge = () => page.locator('.trail-world').evaluate(el => getComputedStyle(el).backgroundImage);
   const dayEdge = await edge();
   expect(dayEdge).toContain('data:image/png');
+  const repeat = () => page.locator('.trail-world').evaluate(el => getComputedStyle(el).backgroundRepeat);
+  expect(await repeat()).toBe('repeat-y, repeat-y, no-repeat, no-repeat');
   await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
   const night = await terrain.evaluate(inspect);
   expect(night.r).toBeLessThan(35);
   expect(night.b).toBeLessThan(80);
   expect(night.bright).toBeGreaterThan(100);
   expect(await edge()).not.toBe(dayEdge);
+  expect(await repeat()).toBe('repeat-y, repeat-y, no-repeat, no-repeat');
   await page.goto('/index.html?mode=read');
   expect(await page.locator('body').evaluate(el => getComputedStyle(el).getPropertyValue('--bg').trim())).toBe('#171a1e');
 });

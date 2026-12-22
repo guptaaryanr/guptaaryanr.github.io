@@ -2282,7 +2282,7 @@ button,
 
     /* The forest edge artwork is a small repeating tile from the same
        deterministic drawing routine as the hero. The route stays clear. */
-    body[data-site-mode="explore"] .trail-world {
+    :root body[data-site-mode="explore"] .trail-world {
         background-image:
             var(--trail-left, none), var(--trail-right, none),
             linear-gradient(90deg, rgba(66,125,77,.16), transparent 17%, transparent 83%, rgba(66,125,77,.16)),
@@ -2309,7 +2309,7 @@ button,
     #explore-content .trail-card .trail-text-link,
     #explore-content .landmark-copy .trail-text-link { background: var(--paper); }
     @media (max-width: 1020px) {
-        body[data-site-mode="explore"] .trail-world {
+        :root body[data-site-mode="explore"] .trail-world {
             background-size: 2.75rem auto, 2.75rem auto, 100% 100%, 100% 100%;
         }
     }
