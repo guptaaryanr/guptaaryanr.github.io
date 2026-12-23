@@ -2516,3 +2516,46 @@ button,
     #explore-content .puzzle-grid { width: fit-content; max-width: 100%; margin: .5rem auto; gap: .65rem; }
     #explore-content .puzzle-grid .puzzle-light { margin: 0; }
 }
+
+/* Quiet, optional trail discoveries and shared interaction polish. */
+@media (prefers-reduced-motion: no-preference) {
+    html.theme-transition body,
+    html.theme-transition :is(.site-header, .site-footer, .explore-footer, .trail-card, .instrument, .portfolio-feature, .catalog-card, .cv-panel) {
+        transition: background-color .65s ease, border-color .65s ease, color .4s ease;
+    }
+    .terrain-dissolve { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; animation:terrain-dissolve .85s ease both; }
+    .terrain-dissolve.towards-night { animation-name:terrain-dusk; }
+    .terrain-dissolve.towards-day { animation-name:terrain-dawn; }
+    @keyframes terrain-dusk { 0% {opacity:1;filter:none} 44% {opacity:.72;filter:sepia(.28) saturate(.9) brightness(.82)} 100% {opacity:0;filter:brightness(.6)} }
+    @keyframes terrain-dawn { 0% {opacity:1;filter:none} 45% {opacity:.62;filter:sepia(.32) brightness(1.24)} 100% {opacity:0;filter:brightness(1.35)} }
+    .shooting-star {position:absolute;left:var(--meteor-x);top:var(--meteor-y);width:4.8rem;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#f2eada);pointer-events:none;transform:rotate(28deg);animation:meteor-pass 1.4s ease-out both;}
+    @keyframes meteor-pass {0% { opacity:0; transform:translate(-50px,-28px) rotate(28deg) scaleX(.5); } 15% { opacity:.8; } 80% {opacity:.7;} 100% { opacity:0;transform:translate(90px,50px) rotate(28deg) scaleX(.3); }}
+    .campfire-button[aria-pressed="true"] .campfire-art {animation:fire-warmth .7s ease-out;}
+    @keyframes fire-warmth {0% {filter:brightness(.75)} 55% {filter:brightness(1.3)} 100% {filter:none}}
+}
+@media (prefers-reduced-motion: reduce) { .terrain-dissolve,.shooting-star {display:none!important;} }
+.sky-observation { position:relative; display:inline-flex; align-items:center; }
+.sky-observation[hidden],#constellation-legend[hidden] {display:none!important;}
+#sky-constellations {color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);font:inherit;font-size:.76rem;font-weight:600;padding:.48rem .72rem;border-radius:999px;cursor:pointer;min-height:2.5rem;}
+#sky-constellations[aria-pressed="true"] {background:var(--accent-soft);border-color:var(--accent);}
+#constellation-legend {position:absolute;top:calc(100% + .35rem);left:0;z-index:4;max-width:min(26rem,75vw);width:max-content;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:.65rem;padding:.35rem .6rem;font-size:.7rem;line-height:1.5;box-shadow:0 4px 14px #0002;pointer-events:none;}
+@media (max-width:700px) {#constellation-legend {position:static;width:auto;max-width:100%;box-shadow:none;margin:.25rem 0;} .sky-observation {flex-wrap:wrap;max-width:100%;}}
+.trail-finale {display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;min-width:0;}
+.trail-finale p {font-size:.84rem;color:var(--muted);margin:0;flex:1 1 13rem;}
+.campfire-button {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.45rem .65rem .45rem .45rem;border:1px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;}
+.campfire-button[aria-pressed="true"] {border-color:#a96639;background:var(--accent-soft);}
+.campfire-art {position:relative;width:2.25rem;height:2.25rem;flex:0 0 2.25rem;border-radius:50%;background:var(--theme-color-73);isolation:isolate;}
+.fire-log {position:absolute;bottom:.42rem;left:.48rem;width:1.25rem;height:.28rem;border-radius:99px;background:#856043;transform:rotate(20deg);}
+.log-two {transform:rotate(-20deg);background:#a17b52;}
+.fire-flame {position:absolute;left:.85rem;bottom:.67rem;width:.65rem;height:.92rem;border-radius:90% 20% 80% 55%;transform:rotate(-10deg);background:#8a8b83;opacity:.65;}
+.flame-inner {left:1.04rem;bottom:.71rem;width:.34rem;height:.53rem;background:#b3b0a2;}
+.campfire-button[aria-pressed="true"] .campfire-art {background:#c97f3a30;box-shadow:0 0 .75rem #de98425a;}
+.campfire-button[aria-pressed="true"] .flame-outer {background:#db8136;opacity:1;}
+.campfire-button[aria-pressed="true"] .flame-inner {background:#ffe4a2;opacity:1;}
+.puzzle-footer {flex-wrap:wrap;gap:.55rem;align-items:center;}
+.puzzle-actions {display:flex;gap:.35rem;flex-wrap:wrap;}
+#explore-content .puzzle-actions button {min-height:2.25rem;padding:.35rem .6rem;border-radius:999px;}
+@media (pointer:coarse) {
+    #sky-constellations,#explore-content .puzzle-actions button {min-height:44px;}
+    :is(.trail-link,.trail-text-link,.field-shortcuts a,.explore-jump a,.footer-read-button,.campfire-button,.puzzle-light):active {filter:brightness(.92);}
+}

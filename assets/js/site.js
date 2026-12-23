@@ -1,18 +1,34 @@
 // Shared navigation and home-mode handling.
 (() => {
     const root = document.documentElement;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let themeTimer;
+    const shortcut = 'Alt+Shift+';
+    const themeTransition = () => {
+        if (motion.matches || document.hidden) return;
+        root.classList.add('theme-transition');
+        clearTimeout(themeTimer);
+        themeTimer = setTimeout(() => root.classList.remove('theme-transition'), 900);
+    };
+    motion.addEventListener('change', () => { if (motion.matches) root.classList.remove('theme-transition'); });
     const themeKey = 'aryan-site-theme';
     const themeButton = document.createElement('button');
     themeButton.type = 'button';
     themeButton.className = 'theme-toggle';
     themeButton.setAttribute('aria-label', 'Dark mode');
+    themeButton.setAttribute('aria-keyshortcuts', shortcut + 'T');
     const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
     const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14.2A9 9 0 0 1 9.8 3.1 9 9 0 1 0 20.9 14.2Z"/></svg>';
     function setTheme(value, persist = false) {
         const dark = value === 'dark';
-        root.dataset.theme = dark ? 'dark' : 'light';
+        const next = dark ? 'dark' : 'light';
+        if (persist && next !== root.dataset.theme) {
+            themeTransition();
+            window.dispatchEvent(new CustomEvent('site-theme-before-change', {detail: {theme: next}}));
+        }
+        root.dataset.theme = next;
         themeButton.setAttribute('aria-pressed', String(dark));
-        themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        themeButton.title = dark ? 'Switch to light mode (Alt+Shift+T)' : 'Switch to dark mode (Alt+Shift+T)';
         themeButton.innerHTML = dark ? sun : moon;
         if (persist) { try { localStorage.setItem(themeKey, root.dataset.theme); } catch (_) {} }
         window.dispatchEvent(new Event('site-theme-change'));
@@ -31,11 +47,13 @@
 
     const toggle = document.querySelector('.nav-toggle');
     const nav = document.getElementById('primary-nav');
-    function closeMenu() {
+    function closeMenu({ restoreFocus = false } = {}) {
         if (!toggle) return;
+        const returnToToggle = restoreFocus && nav?.contains(document.activeElement);
         toggle.setAttribute('aria-expanded', 'false');
         toggle.setAttribute('aria-label', 'Open menu');
         document.body.removeAttribute('data-nav-open');
+        if (returnToToggle) toggle.focus();
     }
     if (toggle && nav) {
         toggle.addEventListener('click', () => {
@@ -49,10 +67,13 @@
             if (event.target.closest('a')) closeMenu();
         });
         document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') closeMenu();
+            if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu({restoreFocus: true});
         });
         window.addEventListener('resize', () => {
             if (window.innerWidth > 860) closeMenu();
+        });
+        document.addEventListener('pointerdown', event => {
+            if (toggle.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu({restoreFocus: true});
         });
     }
 
@@ -89,12 +110,35 @@
         }
     }
 
-    if (document.body.dataset.page !== 'home') return;
+    const home = document.body.dataset.page === 'home';
+    document.querySelectorAll('.mode-switch [data-mode-choice], .mode-switch a').forEach(el => {
+        const key = (el.dataset.modeChoice === 'explore' || el.textContent.trim() === 'Explore') ? 'E' : 'R';
+        el.setAttribute('aria-keyshortcuts', shortcut + key);
+        el.title = `${el.textContent.trim()} (${shortcut}${key})`;
+    });
+    document.addEventListener('keydown', event => {
+        if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat || event.defaultPrevented) return;
+        if (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable],dialog[open]')) return;
+        const key = event.code;
+        if (key === 'KeyT') { event.preventDefault(); themeButton.click(); }
+        else if (key === 'KeyE' || key === 'KeyR') {
+            const mode = key === 'KeyE' ? 'explore' : 'read';
+            if (home) { event.preventDefault(); document.querySelector(`.mode-switch button[data-mode-choice="${mode}"]`)?.click(); }
+            else if (mode === 'explore') { event.preventDefault(); location.href = new URL('/index.html?mode=explore', location.href).href; }
+        } else if (key === 'KeyF') {
+            event.preventDefault();
+            const search = document.querySelector('#catalog-query');
+            if (search) search.focus();
+            else location.href = new URL('/research.html?mode=read&find=1', location.href).href;
+        }
+    });
+    if (!home) return;
 
     const revealTrailNotes = () => {
-        if (window.location.hash === '#unpublished-trail') {
-            const notes = document.getElementById('unpublished-trail');
-            if (notes) notes.open = true;
+        let target;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { return; }
+        for (let node = target; node; node = node.parentElement) {
+            if (node.tagName === 'DETAILS') node.open = true;
         }
     };
     revealTrailNotes();
@@ -118,9 +162,9 @@
         if (target?.closest('.explore-layer')) fragmentMode = 'explore';
         if (target?.closest('.read-layer')) fragmentMode = 'read';
     } catch (_) { /* Ignore malformed fragments. */ }
-    const initialMode = explicit === 'explore' || explicit === 'read'
+    const initialMode = fragmentMode || (explicit === 'explore' || explicit === 'read'
         ? explicit
-        : (fragmentMode || (stored === 'explore' || stored === 'read' ? stored : 'read'));
+        : (stored === 'explore' || stored === 'read' ? stored : 'read'));
 
     function setMode(next, { persist = true, fromUser = false } = {}) {
         const mode = next === 'read' ? 'read' : 'explore';
@@ -181,5 +225,14 @@
         });
     });
 
-    setMode(initialMode, { persist: Boolean(explicit) || (Boolean(stored) && !fragmentMode) });
+    setMode(initialMode, { persist: !fragmentMode && (Boolean(explicit) || Boolean(stored)) });
+    window.addEventListener('hashchange', () => {
+        let target;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { return; }
+        const mode = target?.closest('.explore-layer') ? 'explore' : target?.closest('.read-layer') ? 'read' : null;
+        if (mode && mode !== document.body.dataset.siteMode) {
+            setMode(mode, {persist: false});
+            requestAnimationFrame(() => target.scrollIntoView({block: 'start', behavior: 'instant'}));
+        }
+    });
 })();

@@ -468,3 +468,11 @@ body.catalog-page .project-evidence { border-radius: .85rem; }
         .portfolio-profile-links a:last-child { grid-column: 1 / -1; justify-self: center; padding-inline: .7rem; }
     }
 }
+
+/* Share individual records without adding controls to collapsed summaries. */
+.catalog-share {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;}
+.catalog-share button {color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:999px;min-height:2.5rem;padding:.4rem .75rem;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;}
+.catalog-share button:hover,.catalog-share button:focus-visible {background:var(--accent-soft);}
+.catalog-share [role="status"] {font-size:.75rem;color:var(--ink-soft);}
+.catalog-share input {width:100%;min-width:0;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:.6rem;padding:.5rem;font:inherit;font-size:.75rem;}
+@media (pointer:coarse) {.catalog-share button {min-height:44px;} .catalog-share button:active {background:var(--accent-soft);}}

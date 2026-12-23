@@ -9,13 +9,13 @@
     <meta name="description" content="Applied physicist and research engineer working across scientific computing, simulation, inverse problems, scientific machine learning, and research software." />
     <link rel="icon" href="favicon.ico" />
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('aryan-site-theme')==='dark'?'dark':'light'}catch(_){}</script>
-    <link rel="stylesheet" href="assets/css/site.css?v=journal-4" />
-    <link rel="stylesheet" href="assets/css/portfolio.css?v=journal-3" />
+    <link rel="stylesheet" href="assets/css/site.css?v=trail-5" />
+    <link rel="stylesheet" href="assets/css/portfolio.css?v=trail-5" />
 
-    <script defer src="assets/js/site.js"></script>
-    <script defer src="assets/js/explore.js?v=woodland-1"></script>
-    <script defer src="assets/js/explore-instruments.js"></script>
-    <script defer src="assets/js/explore-notes.js"></script>
+    <script defer src="assets/js/site.js?v=trail-5"></script>
+    <script defer src="assets/js/explore.js?v=trail-5"></script>
+    <script defer src="assets/js/explore-instruments.js?v=trail-5"></script>
+    <script defer src="assets/js/explore-notes.js?v=trail-5"></script>
     <noscript><style>.no-js .explore-layer,.no-js .explore-nav{display:none!important}.no-js .read-layer,.no-js .read-nav{display:block!important}.no-js .mode-switch,.no-js .nav-toggle{display:none!important}</style></noscript>
     <link rel="canonical" href="https://guptaaryanr.github.io/" />
     <meta property="og:type" content="website" />
@@ -58,7 +58,7 @@
                     <h1 id="field-title">Aryan Gupta</h1>
                     <p class="field-lede">I'm an applied physicist and research engineer, currently pursuing an MSc at Imperial College London after three years in industry. This is a map of my work and the things I'm curious about.</p>
                     <div class="field-actions"><a href="#trail" class="trail-link">Start walking <span aria-hidden="true">↓</span></a><button type="button" class="plain-mode-link" data-mode-choice="read">Or skip to the detailed version</button></div>
-                    <nav class="field-shortcuts" aria-label="Quick links"><a href="research.html?mode=read">Research &amp; software ↗</a><a href="assets/cv/Aryan-Gupta-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a><a href="mailto:guptaaryanr@gmail.com">Email ↗</a></nav>
+                    <nav class="field-shortcuts" aria-label="Quick links"><a href="research.html?mode=read">Research &amp; software ↗</a><a href="assets/cv/Aryan-Gupta-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a><a href="mailto:guptaaryanr@gmail.com">Email ↗</a><div class="sky-observation" hidden><button type="button" id="sky-constellations" aria-pressed="false" aria-controls="constellation-legend">✧ Constellations</button><span id="constellation-legend" hidden>Illustrative sky · Cassiopeia, Orion &amp; the Big Dipper</span></div></nav>
                 </div>
 
                 <figure class="field-photo-card" data-tilt>
@@ -246,8 +246,8 @@
                             <h3>Herath</h3><p>A completed synthetic research demonstrator for cricket trajectory reconstruction, forecasting and uncertainty; empirical validation pending.</p>
                             <a href="research.html?mode=read#herath-title" class="trail-text-link" data-explore-key="herath">Open field note <span aria-hidden="true">↗</span></a>
                         </article>
-                        <article><p class="trail-eyebrow">Ongoing collaborative research · Unpublished</p><h3>Physics-aware stellar tidal-stream recovery</h3><p>Investigating faint stellar tidal streams under Galactic cirrus contamination and detection bias.</p><a href="research.html?mode=read#stellar-stream-title" class="trail-text-link">Open field note <span aria-hidden="true">↗</span></a></article>
-                        <article><p class="trail-eyebrow">Ongoing collaborative research · Unpublished</p><h3>Unsupervised rotating-equipment anomaly detection</h3><p>Investigating vibration-based condition monitoring using unsupervised learning and spectral approaches.</p><a href="research.html?mode=read#rotating-equipment-title" class="trail-text-link">Open field note <span aria-hidden="true">↗</span></a></article>
+                        <article><p class="trail-eyebrow">Ongoing collaborative research · Unpublished</p><h3>Physics-aware stellar tidal-stream recovery</h3><p>Investigating faint stellar tidal streams under Galactic cirrus contamination and detection bias.</p><a href="research.html?mode=read#stellar-stream-title" class="trail-text-link" data-explore-key="stellar-stream">Open field note <span aria-hidden="true">↗</span></a></article>
+                        <article><p class="trail-eyebrow">Ongoing collaborative research · Unpublished</p><h3>Unsupervised rotating-equipment anomaly detection</h3><p>Investigating vibration-based condition monitoring using unsupervised learning and spectral approaches.</p><a href="research.html?mode=read#rotating-equipment-title" class="trail-text-link" data-explore-key="rotating-equipment">Open field note <span aria-hidden="true">↗</span></a></article>
                     </div>
                 </details>
 
@@ -271,7 +271,7 @@
                             <p class="trail-eyebrow">Something to play with</p>
                             <h3>Lights Out</h3>
                             <button type="button" id="open-puzzle" aria-controls="lights-puzzle" aria-expanded="false">See what this does</button>
-                            <div class="lights-puzzle" id="lights-puzzle" hidden role="group" aria-label="A small three by three lights puzzle"><div class="puzzle-grid" role="group" aria-label="Toggle the lights until they are all off"></div><div class="puzzle-footer"><span id="puzzle-status" aria-live="polite">Turn them all off.</span><button type="button" id="reset-puzzle">reset</button></div></div>
+                            <div class="lights-puzzle" id="lights-puzzle" hidden role="group" aria-label="A small three by three lights puzzle"><div class="puzzle-grid" role="group" aria-label="Toggle the lights until they are all off"></div><div class="puzzle-footer"><span id="puzzle-status" aria-live="polite">Turn them all off.</span><div class="puzzle-actions"><button type="button" id="reset-puzzle">Reset</button><button type="button" id="new-puzzle">New puzzle</button></div></div></div>
                         </article>
 
                         <article class="questions-nook">
@@ -323,7 +323,7 @@
 
     <footer class="explore-footer explore-layer" role="contentinfo">
         <div class="shell trail-end">
-            <p>For dates, papers, and the technical details, switch to Read.</p>
+            <div class="trail-finale"><button class="campfire-button" id="campfire-button" type="button" aria-pressed="false" aria-label="Light the campfire"><span class="campfire-art" aria-hidden="true"><i class="fire-log log-one"></i><i class="fire-log log-two"></i><i class="fire-flame flame-outer"></i><i class="fire-flame flame-inner"></i></span><span id="campfire-label">Light the campfire</span></button><p id="campfire-message" aria-live="polite">For dates, papers, and the technical details, switch to Read.</p></div>
             <button type="button" data-mode-choice="read" class="footer-read-button">Switch to Read</button>
             <nav aria-label="Contact"><a href="mailto:guptaaryanr@gmail.com">Email</a><a href="https://github.com/guptaaryanr" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/guptaaryanr" target="_blank" rel="noopener">LinkedIn</a><a href="https://scholar.google.com/citations?hl=en&amp;user=FsIchOAAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="https://orcid.org/0009-0001-8179-5145" target="_blank" rel="noopener">ORCID</a></nav>
         </div>

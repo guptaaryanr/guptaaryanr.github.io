@@ -1,6 +1,8 @@
 // /assets/js/explore-instruments.js
 (function () {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduceMotion = motion.matches;
+    motion.addEventListener('change', event => { reduceMotion = event.matches; });
 
     // WaveSleuth toy.
     const waveCanvas = document.getElementById('wave-toy');
@@ -47,8 +49,10 @@
             raf = 0;
             pulseStart = -1;
             drawWave();
+            if (waveStatus) waveStatus.textContent = 'Ready to send a schematic pulse.';
         }
 
+        motion.addEventListener('change', event => { if (event.matches) stopWave(); });
         window.addEventListener('site-mode-change', event => {
             if (event.detail?.mode !== 'explore') stopWave();
         });
@@ -58,7 +62,7 @@
         });
 
         window.addEventListener('site-theme-change', () => {
-            if (pulseStart <= 0) drawWave();
+            if (pulseStart <= 0) { drawWave(); if (waveStatus) waveStatus.textContent = 'Ready to send a schematic pulse.'; }
         });
         drawWave();
     }
@@ -112,8 +116,9 @@
     const grid=puzzle?.querySelector('.puzzle-grid');
     const reset=document.getElementById('reset-puzzle');
     const status=document.getElementById('puzzle-status');
+    const newPuzzle=document.getElementById('new-puzzle');
     if(openPuzzle&&puzzle&&grid){
-        let cells=[];
+        let cells=[], initial=[], moves=0;
         function render() {
             if (grid.children.length !== cells.length) {
                 grid.replaceChildren();
@@ -135,13 +140,41 @@
             });
 
             status.textContent = cells.some(Boolean)
-                ? 'Turn them all off.'
-                : 'There it is.';
+                ? `${moves} ${moves === 1 ? 'move' : 'moves'} · ${cells.filter(Boolean).length} lights left`
+                : `All lights out! Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}.`;
         }
-        function toggle(i){const x=i%3,y=Math.floor(i/3);[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;if(nx>=0&&nx<3&&ny>=0&&ny<3){const n=ny*3+nx;cells[n]=!cells[n];}});render();}
-        function resetPuzzle(){cells=[true,false,true,false,true,false,true,true,false];render();}
-        openPuzzle.addEventListener('click',()=>{puzzle.hidden=!puzzle.hidden;openPuzzle.textContent=puzzle.hidden?'See what this does':'Put it away';openPuzzle.setAttribute('aria-expanded',String(!puzzle.hidden));if(!puzzle.hidden&&cells.length===0)resetPuzzle();});
+        // Generate boards by applying legal moves to the solved state. Each
+        // board is therefore solvable; reject the solved or identical board.
+        function flip(board, i) {
+            const x=i%3,y=Math.floor(i/3);
+            for (const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]) {
+                const nx=x+dx,ny=y+dy;
+                if(nx>=0&&nx<3&&ny>=0&&ny<3) board[ny*3+nx]=!board[ny*3+nx];
+            }
+        }
+        function toggle(i){flip(cells, i); moves++; render();}
+        function generate(){
+            let board, attempts=0;
+            do {
+                attempts++;
+                board = Array(9).fill(false);
+                const selected = Array.from({length:9},(_,i)=>i);
+                for (let i=selected.length-1;i>0;i--) {
+                    const j=Math.floor(Math.random()*(i+1));
+                    [selected[i],selected[j]]=[selected[j],selected[i]];
+                }
+                selected.slice(0,3+Math.floor(Math.random()*4)).forEach(i=>flip(board,i));
+            } while (attempts < 16 && (!board.some(Boolean) || board.every((on,i)=>on===initial[i])));
+            if(!board.some(Boolean) || board.every((on,i)=>on===initial[i])) {
+                board=Array(9).fill(false);flip(board,0);
+                if(board.every((on,i)=>on===initial[i])) flip(board,8);
+            }
+            initial=board; resetPuzzle();
+        }
+        function resetPuzzle(){cells=[...initial];moves=0;render();}
+        openPuzzle.addEventListener('click',()=>{puzzle.hidden=!puzzle.hidden;openPuzzle.textContent=puzzle.hidden?'See what this does':'Put it away';openPuzzle.setAttribute('aria-expanded',String(!puzzle.hidden));if(!puzzle.hidden&&cells.length===0)generate();});
         reset.addEventListener('click',resetPuzzle);
+        newPuzzle?.addEventListener('click',generate);
     }
 
 

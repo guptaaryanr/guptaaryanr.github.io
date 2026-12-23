@@ -44,7 +44,7 @@
             eyebrow: 'Ann Arbor / embedded systems',
             title: 'Embedded systems',
             body: [
-                'An STM32 longboard remote and a two-robot follower system using Nucleo boards, vision, ultrasonic sensing and threshold-based motor control.'
+                'An STM32 longboard remote and a two-robot follower system using Nucleo boards, vision, ultrasonic sensing and PID control in the final demonstration; the archived firmware uses threshold-based control.'
             ],
             href: 'research.html?mode=read#engineering-projects'
         },
@@ -52,7 +52,7 @@
             eyebrow: 'Ann Arbor / entrepreneurship',
             title: 'HelixCases and StartUM',
             body: [
-                'HelixCases reached more than 550 students at 20 universities. At StartUM, I mentored an early-stage medical volunteering startup through market validation.'
+                'HelixCases reached 550 unique participating students across 20 universities. At StartUM, I mentored an early-stage medical volunteering startup through market validation.'
             ],
             href: 'work.html?mode=read#entrepreneurship-service'
         },
@@ -147,6 +147,18 @@
             title: 'Herath',
             body: ['An offline synthetic-data research demonstrator integrating image-based detection, calibrated multi-view reconstruction, physics forecasting, uncertainty and abstention. Validated on synthetic data; empirical cricket validation pending.'],
             href: 'research.html?mode=read#herath-title'
+        },
+        'stellar-stream': {
+            eyebrow: 'Ongoing collaborative research / unpublished',
+            title: 'Physics-aware stellar tidal-stream recovery',
+            body: ['Investigating faint stellar tidal streams under Galactic cirrus contamination and detection bias. The collaborative investigation is ongoing; no validated results are claimed.'],
+            href: 'research.html?mode=read#stellar-stream-title'
+        },
+        'rotating-equipment': {
+            eyebrow: 'Ongoing collaborative research / unpublished',
+            title: 'Unsupervised rotating-equipment anomaly detection',
+            body: ['Investigating vibration-based condition monitoring using unsupervised learning and spectral approaches. The collaborative investigation is ongoing; no validated results are claimed.'],
+            href: 'research.html?mode=read#rotating-equipment-title'
         },
         archive: {
             eyebrow: 'Off trail / archive',
