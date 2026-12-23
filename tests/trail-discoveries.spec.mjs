@@ -72,6 +72,8 @@ for(const width of [320,390,820,1440])test(`sky controls and campfire fit and re
     await sky.click();
     await expect(sky).toHaveAttribute('aria-pressed','true');
     await expect(page.locator('#constellation-legend')).toBeVisible();
+    await expect(page.locator('.field-hero')).toHaveClass(/sky-open/);
+    if(width<=1000) expect(await page.locator('.field-hero-grid').evaluate(el=>parseFloat(getComputedStyle(el).paddingTop))).toBeGreaterThanOrEqual(80);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);
     await sky.click();
     await expect(page.locator('#constellation-legend')).toBeHidden();
@@ -121,4 +123,20 @@ test('new puzzles differ, reset correctly, and are solvable', async ({page})=>{
     const mask=solution(previous);
     for(let i=0;i<9;i++)if(mask&(1<<i))await buttons.nth(i).click();
     await expect(page.locator('#puzzle-status')).toContainText('All lights out!');
+});
+
+// Accelerate only the rare meteor-delay timer for a deterministic smoke test.
+test('shooting stars appear only on the visible night trail and stop on disengagement',async({page})=>{
+    await page.addInitScript(()=>{
+        const delay=window.setTimeout.bind(window);
+        window.setTimeout=(fn,ms,...args)=>delay(fn,ms>=25000&&ms<=80000?350:ms,...args);
+    });
+    await page.goto('/index.html?mode=explore');
+    await expect(page.locator('.shooting-star')).toHaveCount(0);
+    await page.locator('.theme-toggle').click();
+    await expect(page.locator('.shooting-star')).toHaveCount(1);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect(page.locator('.shooting-star')).toHaveCount(0);
+    await page.getByRole('button',{name:'Read',exact:true}).click();
+    await expect(page.locator('.shooting-star')).toHaveCount(0);
 });

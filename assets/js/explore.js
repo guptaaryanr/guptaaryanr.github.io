@@ -149,10 +149,17 @@
             if(!dark()) showConstellations=false;
             skyButton?.setAttribute('aria-pressed',String(showConstellations));
             if(skyLegend)skyLegend.hidden=!showConstellations;
+            hero.classList.toggle('sky-open',showConstellations);
             scheduleMeteor();
         }
         skyButton?.addEventListener('click',()=>{
             showConstellations=!showConstellations;syncSky();requestDraw();
+            if(showConstellations) {
+                const header = document.querySelector('.site-header');
+                if(hero.getBoundingClientRect().top < (header?.getBoundingClientRect().bottom || 0) - 1) {
+                    window.scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'});
+                }
+            }
         });
         let fadeLayer=null, fadeTimer;
         function clearFade(){clearTimeout(fadeTimer);fadeLayer?.remove();fadeLayer=null;}

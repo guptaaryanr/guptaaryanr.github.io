@@ -2559,3 +2559,8 @@ button,
     #sky-constellations,#explore-content .puzzle-actions button {min-height:44px;}
     :is(.trail-link,.trail-text-link,.field-shortcuts a,.explore-jump a,.footer-read-button,.campfire-button,.puzzle-light):active {filter:brightness(.92);}
 }
+
+/* Reserve room for labels only while the illustrative star chart is open. */
+@media (max-width:1000px), (max-height:650px) {
+    #explore-content .field-hero.sky-open .field-hero-grid {padding-top: max(5.25rem, 80px);}
+}
